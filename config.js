@@ -13,5 +13,5 @@ window.COLO = {
   intencao: "o9yeEb",                      // deixar intenção (o mural)
   amigo: "https://tally.so/r/kbyedZ",      // inscrição no Amigo de Oração
   loginGoogle: false,                       // liga o botão "Entrar com Google" quando o provedor estiver ativo
-  avise: ""                                // "Avise-me quando a loja abrir" (liga quando o Jhonatan aprovar)
+  avise: "https://tally.so/r/jeyoyQ"                                // "Avise-me quando a loja abrir" (liga quando o Jhonatan aprovar)
 };

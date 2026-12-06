@@ -1,0 +1,17 @@
+{
+  "rules": {
+    "rezas": {
+      ".read": true,
+      "$id": {
+        ".write": "$id.length <= 40 && newData.isNumber() && ((!data.exists() && newData.val() == 1) || (data.exists() && newData.val() == data.val() + 1))"
+      }
+    },
+    "presenca": {
+      ".read": true,
+      "$id": {
+        ".write": "(!data.exists() && newData.val() == true) || !newData.exists()",
+        ".validate": "newData.val() == true"
+      }
+    }
+  }
+}

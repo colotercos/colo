@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Reze o terço conta a conta, deixe sua intenção no mural e participe do Amigo de Oração. colo · terços de pedras naturais.">
+<title>Colo · Rezar junto</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+/* VOICE occasion, hushed and warm: the feeling of being held
+   IDEA a terço you can pray with, bead by bead, like a grandmother's hands guiding yours
+   PICTURE the whole rosary drawn large and live; the current bead glows gold
+   COLOUR navy #24324A ground for the terço band, cream #F3EEE4 page, gold #B8935A accent
+   TYPE Fraunces display + Nunito text (the Colo brand)
+   LAYOUT laptop: rosary left, prayer card right; phone: rosary, then prayer card, sticky buttons */
+:root{color-scheme:light dark;--bg:light-dark(#F3EEE4,#151c29);--card:light-dark(#fffdf8,#1e2738);--ink:light-dark(#24324A,#efe9dd);--soft:light-dark(#5d6577,#b3b0a8);--line:light-dark(#e2d6c1,#33405a);--navy:#24324A;--gold:#B8935A;--cream:#F3EEE4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft);max-width:62ch}
+nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:18px;color:var(--cream)}
+nav .brand{display:flex;align-items:center;gap:10px;font:700 26px Fraunces,serif;margin-right:auto}
+nav a{color:#d9cfbd;text-decoration:none;font-size:15px}
+nav a:hover{color:#fff}
+.hero{background:var(--navy);color:var(--cream);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 4px)}
+.hero h1{font-size:clamp(34px,5vw,54px);color:#fff;margin:26px 0 8px;max-width:16ch}
+.hero .sub{color:#cfc6b6;max-width:56ch}
+.pray{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:28px;align-items:stretch}
+.fig{position:relative;min-height:440px;background:#1d2a40;border-radius:22px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .hint{position:absolute;left:18px;bottom:14px;font-size:13px;color:#9fa7b8}
+.bead{cursor:pointer;transition:r .2s}
+.panel{background:var(--cream);color:var(--navy);border-radius:22px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column}
+.panel .myst{font-size:14px;font-weight:700;color:#8a6a3a}
+.panel h3{font-size:30px;margin:4px 0 2px}
+.panel .count{font-size:15px;color:#5d6577}
+.panel .txt{font-size:18px;line-height:1.62;margin:16px 0;flex:1;color:#2b3446}
+.panel .txt em{font-family:Fraunces,serif;font-style:italic}
+.bar{height:6px;border-radius:6px;background:#e3d8c4;overflow:hidden;margin:6px 0 16px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.ctr{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.btn{font:700 16px Nunito,sans-serif;border:0;border-radius:999px;padding:12px 20px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.pri{background:var(--navy);color:#fff}.pri:hover{background:#31436a}
+.sec{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px #c9b896}.sec:hover{background:#ebe1cf}
+button:focus-visible,.btn:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select{font:600 15px Nunito,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid #c9b896;background:#fff;color:var(--navy);margin-left:auto}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card p{color:var(--soft);font-size:16px}
+.num{font:700 30px Fraunces,serif;color:var(--gold);line-height:1;margin-bottom:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.empty{border:1.5px dashed var(--line);border-radius:18px;padding:26px;text-align:center;color:var(--soft)}
+.empty b{display:block;color:var(--ink);font:600 20px Fraunces,serif;margin-bottom:4px}
+.soon{display:inline-block;font:700 13px Nunito;background:color-mix(in srgb,var(--gold) 22%,transparent);color:light-dark(#7a5a2a,#e3c48f);padding:4px 12px;border-radius:999px;margin-bottom:10px}
+ul.ok{list-style:none;padding:0;margin-top:10px}
+ul.ok li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid var(--line)}
+ul.ok li::before{content:"";position:absolute;left:4px;top:17px;width:11px;height:11px;border-radius:50%;background:var(--gold)}
+ul.ok li:last-child{border-bottom:0}
+.fix{background:var(--navy);color:var(--cream)}
+.fix h2{color:#fff}.fix .lead{color:#cfc6b6}
+.fix .card{background:#2b3a55;border-color:#3b4b69}.fix .card p{color:#d3ccbf}.fix .card h3{color:#fff}
+.price{font:700 22px Fraunces,serif;color:var(--gold);margin-top:8px}
+.fine{font-size:14px;color:var(--soft);margin-top:16px}
+.fix .fine{color:#aeb6c6}
+.wa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.wa .card b{display:block;font:600 18px Fraunces,serif;margin-bottom:4px}
+footer{background:var(--navy);color:#cfc6b6;font-size:15px}
+footer .in{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{color:#e3c48f}
+.live{display:inline-flex;align-items:center;gap:10px;margin-top:14px;background:#1d2a40;border-radius:999px;padding:8px 16px;font-size:15px;color:#e8e1d3}
+.live i{width:9px;height:9px;border-radius:50%;background:#7fd39a;box-shadow:0 0 0 0 #7fd39a88;animation:pul 2s infinite}
+@keyframes pul{70%{box-shadow:0 0 0 9px #7fd39a00}100%{box-shadow:0 0 0 0 #7fd39a00}}
+.mhead{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.int{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.int q{font:400 italic 18px/1.5 Fraunces,serif;color:var(--ink);quotes:none}
+.int .who{font-size:14px;color:var(--soft)}
+.int button{align-self:flex-start;min-height:40px;padding:8px 16px;font-size:15px}
+.int button.feito{background:color-mix(in srgb,var(--gold) 25%,transparent);color:light-dark(#6d5226,#e3c48f);box-shadow:none}
+.mrules{margin-top:24px;max-width:760px}
+@media(max-width:860px){.pray,.two{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.wa{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:360px}nav a{display:none}}
+@media(max-width:600px){.panel{position:relative}#nav{flex-wrap:nowrap;gap:8px}.fig{min-height:330px}select{margin-left:0;width:100%}#nav button{padding:12px 14px;font-size:15px}#reset{margin-left:0!important}.wa{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero" style="padding-bottom:clamp(36px,5vw,64px)"><div class="in">
+<nav><span class="brand"><svg width="34" height="34" viewBox="0 0 200 200" id="logo"></svg>colo</span><a href="#mural">Mural de intenções</a><a href="#amigo">Amigo de oração</a><a href="#conserto">Conserto</a><a href="#whatsapp">WhatsApp</a></nav>
+<h1>Ninguém precisa rezar sozinho.</h1>
+<p class="sub">Toque nas contas e reze com a gente, uma de cada vez. O mistério de hoje já está escolhido.</p>
+<p class="live" id="live" hidden><i></i><span></span></p>
+<div class="pray">
+ <div class="fig" id="fig"><svg id="ros" role="img" aria-label="Terço interativo"></svg><span class="hint">Toque em qualquer conta para ir até ela</span></div>
+ <div class="panel" aria-live="polite">
+  <div class="ctr" style="position:static;padding:0;margin-bottom:12px"><span class="myst" id="myst"></span><select id="sel" aria-label="Mistérios"><option value="0">Gozosos</option><option value="1">Dolorosos</option><option value="2">Gloriosos</option><option value="3">Luminosos</option></select></div>
+  <h3 id="st"></h3><div class="count" id="cnt"></div>
+  <div class="txt" id="txt"></div>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="ctr" id="nav"><button class="sec" id="prev">← Voltar</button><button class="pri" id="next">Próxima conta →</button><button class="sec" id="reset" style="margin-left:auto" aria-label="Recomeçar">↺</button></div>
+ </div>
+</div>
+</div></header>
+
+<section class="band" id="mural"><div class="in">
+ <div class="mhead"><div><h2>Mural de intenções</h2><p class="lead">Deixe pelo que você quer rezar. Quem passar por aqui reza por você, e você pode rezar por alguém também.</p></div><button class="pri" id="abrir">Deixar minha intenção</button></div>
+ <div id="mlist" class="mgrid"><div class="empty"><b>Carregando o mural…</b></div></div>
+ <ul class="ok mrules">
+  <li>Aparece só o seu primeiro nome e a sua cidade. Ou só a cidade, se preferir anônimo.</li>
+  <li>Cada intenção passa por um cuidado antes de entrar no mural, e aparece em até uma hora.</li>
+  <li>Telefones, endereços e sobrenomes nunca são publicados.</li>
+  <li>Quer tirar sua intenção do ar? É só pedir, a gente apaga.</li>
+ </ul>
+ <p class="fine">Está passando por um momento muito difícil? O CVV atende 24 horas, de graça, pelo telefone <b>188</b> ou em cvv.org.br. Em emergência, ligue 192 ou 190.</p>
+</div></section>
+
+
+
+<section class="band" id="amigo" style="background:color-mix(in srgb,var(--gold) 9%,var(--bg))"><div class="in">
+ <span class="soon">Sorteio todo dia 1º</span>
+ <h2>Amigo de oração</h2>
+ <p class="lead">Um amigo secreto ao contrário: em vez de presente, você ganha uma pessoa para rezar por ela durante o mês inteiro. Talvez alguém que você nunca viu.</p>
+ <div class="grid3" id="passos"></div>
+ <a class="btn pri tally" href="#" style="margin-top:22px">Quero participar</a>
+ <p class="fine">Só entra no sorteio quem se inscrever. O contato só é trocado quando as duas pessoas disserem sim. Para participar é preciso ter 18 anos ou mais.</p>
+</div></section>
+
+<section class="band"><div class="in two">
+ <div><h2>Conte a sua história</h2><p class="lead">Uma graça alcançada, um terço que passou de avó para neta, uma oração que segurou você num dia difícil. Histórias assim fazem outra pessoa voltar a rezar.</p></div>
+ <div class="empty"><b>As histórias vão morar aqui</b>Cada uma é lida antes de entrar, e você escolhe se aparece com seu primeiro nome ou como anônima.</div>
+</div></section>
+
+<section class="band fix" id="conserto"><div class="in">
+ <h2>Seu terço tem conserto. Para sempre.</h2>
+ <p class="lead">Arrebentou, soltou uma conta, entortou a cruz? Manda para a gente. Terço é para ser usado, e a gente cuida dele com você.</p>
+ <div class="grid3">
+  <div class="card"><h3>Defeito nos primeiros 90 dias</h3><p>Se o problema for de fabricação, consertamos e pagamos o frete de ida e volta. Essa é a garantia da lei, e a gente cumpre com gosto.</p><div class="price">Custo para você: R$ 0</div></div>
+  <div class="card"><h3>Depois disso, ou se quebrou no uso</h3><p>Não importa quanto tempo passou: o conserto continua por nossa conta. Você paga só o frete de ida e volta e as contas que se perderam, se faltar alguma. A mão de obra é presente nosso.</p><div class="price">Frete ida e volta + contas perdidas</div></div>
+  <div class="card"><h3>Como pedir</h3><p>Fala com a gente pelo contato que vem junto com o seu pedido, manda uma foto do terço e combinamos o envio. Ele volta para você no saquinho, do jeito que chegou.</p><div class="price">Sem burocracia</div></div>
+ </div>
+ <p class="fine">Comprou e se arrependeu? Você tem 7 dias depois de receber para devolver, como manda o Código de Defesa do Consumidor.</p>
+</div></section>
+
+<section class="band" id="whatsapp"><div class="in">
+ <span class="soon">Em preparação</span>
+ <h2>Colo no WhatsApp</h2>
+ <p class="lead">Um canal para receber, todo dia, um pouquinho de colo no celular. Sem grupo barulhento: só você e a mensagem do dia.</p>
+ <div class="wa">
+  <div class="card"><b>Evangelho do dia</b><p>A passagem do dia e uma reflexão curta, de um minuto.</p></div>
+  <div class="card"><b>Mistério de hoje</b><p>Um lembrete de qual mistério rezar e no que pensar em cada dezena.</p></div>
+  <div class="card"><b>Uma frase para guardar</b><p>De santos, da Bíblia e da sabedoria de avó.</p></div>
+  <div class="card"><b>Intenção do mês</b><p>Uma causa para todos rezarem juntos, e o aviso do sorteio do amigo de oração.</p></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in card">
+ <h3>Seus dados, com cuidado</h3>
+ <p>Intenção de oração diz respeito à sua fé, e a lei trata isso como dado sensível. Por isso a gente só guarda o que você escrever com o seu consentimento, usa só para o mural e o amigo de oração, nunca vende nem empresta, e apaga quando você pedir.</p>
+</div></section>
+
+<footer class="band" style="padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))"><div class="in">
+ <span><b style="font:700 22px Fraunces,serif;color:#fff">colo</b> · terços de pedras naturais</span>
+ <span>Uma casa do <a href="https://claude.ai/artifact/AibnwKDr6AdYjEK9djtiiX">Condado Encantado</a></span>
+</div></footer>
+
+<script>
+{
+const N='#24324A',G='#B8935A',C='#F3EEE4';
+const $=s=>document.querySelector(s);
+// logo
+{let o='';for(let i=0;i<13;i++){const a=(40+i*280/12)*Math.PI/180;o+=`<circle cx="${100+68*Math.cos(a)}" cy="${100+68*Math.sin(a)}" r="${i==0||i==12?9:7}" fill="${i==0||i==12?G:C}"/>`}$('#logo').innerHTML=o}
+document.getElementById('passos').innerHTML=[
+['Inscreva-se','Diga seu primeiro nome, sua cidade e pelo que quer que rezem por você.'],
+['Sorteio no dia 1º','No começo do mês você recebe o nome e a intenção da pessoa que tirou.'],
+['Reze por ela','Durante o mês inteiro, uma dezena por dia já é um presente enorme.'],
+['Se quiser, agradeça','No fim do mês, se os dois aceitarem, vocês recebem o contato um do outro.']
+].map((p,i)=>`<div class="card"><div class="num">${i+1}</div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('').replace('grid3','');
+$('#passos').style.gridTemplateColumns='repeat(auto-fit,minmax(min(100%,220px),1fr))';
+
+const OR={
+cruz:['Sinal da Cruz e Creio','Pelo sinal da Santa Cruz, livrai-nos, Deus, Nosso Senhor, dos nossos inimigos. Em nome do Pai, e do Filho, e do Espírito Santo. Amém.<br><br>Creio em Deus Pai todo-poderoso, criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém.'],
+pn:'Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.',
+am:'Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte. Amém.',
+gl:'Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.',
+oj:'Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem.',
+sr:'Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e, depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria.<br><em>Rogai por nós, santa Mãe de Deus. Para que sejamos dignos das promessas de Cristo.</em> Amém.'};
+const MY=[['Gozosos',['a Anunciação do Anjo a Nossa Senhora','a Visitação de Nossa Senhora a Santa Isabel','o Nascimento de Jesus em Belém','a Apresentação do Menino Jesus no Templo','a perda e o encontro do Menino Jesus no Templo']],
+['Dolorosos',['a agonia de Jesus no Horto','a flagelação de Jesus','a coroação de espinhos','Jesus carregando a cruz até o Calvário','a crucifixão e morte de Jesus']],
+['Gloriosos',['a Ressurreição de Jesus','a Ascensão de Jesus ao céu','a vinda do Espírito Santo','a Assunção de Nossa Senhora','a coroação de Nossa Senhora no céu']],
+['Luminosos',['o Batismo de Jesus no rio Jordão','Jesus se revela nas Bodas de Caná','o anúncio do Reino de Deus','a Transfiguração de Jesus','a instituição da Eucaristia']]];
+const DIA=[2,0,1,2,3,1,0];// dom..sáb
+const ord=['1º','2º','3º','4º','5º'];
+let M=DIA[new Date().getDay()],i=0;
+
+// passos: [bead id, título, contagem, texto]
+function steps(){const s=[],m=MY[M][1];
+ s.push(['x',OR.cruz[0],'Na cruz',OR.cruz[1]]);
+ s.push(['p0','Pai-Nosso','Primeira conta grande',OR.pn]);
+ ['pela fé','pela esperança','pela caridade'].forEach((k,j)=>s.push(['a'+j,'Ave-Maria',`${j+1} de 3 · ${k}`,OR.am]));
+ for(let d=0;d<5;d++){
+  const big=d==0?'p1':'g'+(d-1);
+  s.push([big,`${ord[d]} mistério`,'Conta grande',`<em>Contemplamos ${m[d]}.</em><br><br>`+(d==0?OR.gl+'<br><br>':'')+OR.pn]);
+  for(let k=0;k<10;k++)s.push([`d${d}_${k}`,'Ave-Maria',`${k+1} de 10 · ${ord[d]} mistério`,OR.am+(k==9?`<br><br>${OR.gl}<br><br>${OR.oj}`:'')]);
+ }
+ s.push(['md','Salve Rainha','Na medalha, para encerrar',OR.sr]);
+ s.push(['x','Obrigado por rezar','Terço completo','Termine com o Sinal da Cruz. <em>Em nome do Pai, e do Filho, e do Espírito Santo. Amém.</em><br><br>Se quiser, deixe sua intenção no mural e reze por alguém também.']);
+ return s}
+let S=steps(),pos={};
+
+const fig=$('#fig'),svg=$('#ros');
+function draw(){const W=fig.clientWidth,H=fig.clientHeight;pos={};
+ const cx=W/2,rx=Math.min(W*.36,190),ry=Math.max(70,Math.min(rx*.85,(H-24-190)/2)),cy=24+ry+10;
+ const seq=[];for(let d=0;d<5;d++){for(let k=0;k<10;k++)seq.push(`d${d}_${k}`);if(d<4)seq.push('g'+d)}
+ const a0=106,a1=434;let o='';
+ o+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#3c4c6c" stroke-width="1.2"/>`;
+ seq.forEach((id,k)=>{const a=(a0+(a1-a0)*k/(seq.length-1))*Math.PI/180;pos[id]=[cx+rx*Math.cos(a),cy+ry*Math.sin(a),id[0]=='g'?9:5.6]});
+ const my=cy+ry+6;pos.md=[cx,my,9];
+ const sp=Math.max(15,Math.min(26,(H-my-70)/6.5));let y=my+sp*1.3;
+ pos.p1=[cx,y,9];y+=sp;for(let j=2;j>=0;j--){pos['a'+j]=[cx,y,5.6];y+=sp*.8}y+=sp*.2;pos.p0=[cx,y,9];y+=sp*1.1;pos.x=[cx,y+8,0];
+ o+=`<line x1="${cx}" y1="${my}" x2="${cx}" y2="${y}" stroke="#3c4c6c" stroke-width="1.2"/>`;
+ for(const id in pos){if(id=='x'||id=='md')continue;const [x,yy,r]=pos[id];const g=r>7;o+=`<circle class="bead" data-id="${id}" cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${r}" fill="${g?G:'#cfd5e2'}" opacity=".9"/>`}
+ o+=`<rect class="bead" data-id="md" x="${cx-10}" y="${my-11}" width="20" height="24" rx="9" fill="#1d2a40" stroke="${G}" stroke-width="3"/>`;
+ const [x0,y0]=pos.x;o+=`<g class="bead" data-id="x"><rect x="${x0-14}" y="${y0-14}" width="28" height="44" fill="transparent"/><rect x="${x0-3}" y="${y0-12}" width="6" height="38" rx="2" fill="${C}"/><rect x="${x0-12}" y="${y0-2}" width="24" height="6" rx="2" fill="${C}"/></g>`;
+ o+=`<circle id="halo" r="16" fill="none" stroke="${G}" stroke-width="2.5" opacity=".95"/>`;
+ svg.innerHTML=o;svg.querySelectorAll('.bead').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.id;const k=S.findIndex((s,n)=>s[0]==id&&(id!='x'||n==0));if(k>=0){i=k;show()}}));
+ show()}
+function show(){const s=S[i];
+ $('#myst').textContent=`Mistérios ${MY[M][0]}`;$('#sel').value=M;
+ $('#st').textContent=s[1];$('#cnt').textContent=s[2];$('#txt').innerHTML=s[3];
+ $('#pb').style.width=(100*i/(S.length-1))+'%';
+ $('#prev').disabled=i==0;$('#next').textContent=i==S.length-1?'Rezar de novo':'Próxima conta →';
+ const p=pos[s[0]],h=$('#halo');if(p&&h){h.setAttribute('cx',p[0]);h.setAttribute('cy',s[0]=='x'?p[1]+8:p[1]);h.setAttribute('r',s[0]=='x'?26:p[2]+7)}
+ svg.querySelectorAll('circle.bead').forEach(c=>{const id=c.dataset.id,k=S.findIndex(t=>t[0]==id);c.setAttribute('fill',k>-1&&k<i?(c.getAttribute('r')>7?'#8a6a3a':'#7e8aa3'):(c.getAttribute('r')>7?G:'#cfd5e2'))});
+ try{localStorage.setItem('colo-terco',JSON.stringify({M,i,d:new Date().toDateString()}))}catch(e){}}
+try{const v=JSON.parse(localStorage.getItem('colo-terco')||'null');if(v&&v.d==new Date().toDateString()){M=v.M;S=steps();i=Math.min(v.i,S.length-1)}}catch(e){}
+$('#next').onclick=()=>{i=i==S.length-1?0:i+1;show()};
+$('#prev').onclick=()=>{if(i>0){i--;show()}};
+$('#reset').onclick=()=>{i=0;show()};
+$('#sel').onchange=e=>{M=+e.target.value;S=steps();show()};
+addEventListener('keydown',e=>{if(e.target.tagName=='SELECT')return;if(e.key=='ArrowRight'){$('#next').click()}if(e.key=='ArrowLeft'){$('#prev').click()}});
+const ro=new ResizeObserver(draw);ro.observe(fig);
+}
+</script>
+<script src="config.js"></script>
+<script async src="https://tally.so/widgets/embed.js"></script>
+<script type="module" src="vivo.js"></script>
+</body>
+</html>

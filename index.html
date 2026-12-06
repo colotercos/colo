@@ -149,21 +149,47 @@ ul.med li.ok{opacity:1;border-color:color-mix(in srgb,var(--gold) 55%,transparen
 ul.med .md{flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2f0ec,#bdb6aa)}
 ul.med li.ok .md{background:radial-gradient(circle at 35% 30%,#fff6dc,#f0c674 45%,#b7832f);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 25%,transparent)}
 ul.med b{display:block;font-size:15px}ul.med small{color:var(--soft);font-size:13px;line-height:1.35;display:block}
+.topbar{background:var(--navy);color:var(--cream);position:sticky;top:0;z-index:20;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid #33435f}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.topbar .in{display:flex;align-items:center;gap:16px;min-height:60px}
+.topbar .brand{display:flex;align-items:center;gap:10px;font:700 24px Fraunces,serif;color:var(--cream);text-decoration:none;margin-right:auto}
+.tabs{display:flex;gap:4px}
+.tabs a{display:flex;align-items:center;gap:7px;color:#b9c1d1;text-decoration:none;font:700 15px Nunito,sans-serif;padding:9px 13px;border-radius:999px}
+.tabs a:hover{color:#fff;background:#2e3e5c}
+.tabs a[aria-current=page]{background:var(--cream);color:var(--navy)}
+.hero{padding-top:clamp(24px,3vw,40px)!important;margin-top:0!important}
+.panel-tab:not(.on){display:none}
+section[id]{scroll-margin-top:72px}
+.novbanner{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:12px 16px;border-radius:16px;background:linear-gradient(90deg,#3a2d1a,#2b3a55);color:#f3e6c9;text-decoration:none;max-width:560px;border:1px solid #6b5530}
+.novbanner b{font:700 18px Fraunces,serif;color:#f0c674}.novbanner span{font-size:15px;color:#e8e1d3}.novbanner i{margin-left:auto;font-style:normal;color:#f0c674;font-size:20px}
+.mais-top h2{margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips a{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font:700 14px Nunito,sans-serif;background:var(--card)}
+@media(max-width:860px){.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);border-top:1px solid #33435f;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs a{flex-direction:column;gap:2px;font-size:12px;padding:6px 8px;border-radius:12px;min-width:58px}
+.tabs a[aria-current=page]{background:#33456a;color:#fff}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.topbar .in{min-height:54px}}
 @media(max-width:860px){.cm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cm-grid .seq{grid-column:1/-1}.cm-two{grid-template-columns:minmax(0,1fr)}.fig{min-height:520px}}
+@media(max-width:600px){.hero h1{font-size:30px;margin-top:4px}.hero .sub{display:none}.juntos{font-size:14px;margin-top:8px}.live{margin-top:10px}.novbanner{padding:10px 12px;margin-top:12px}.novbanner b{font-size:16px}.novbanner span{font-size:14px}.pray{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){.b.cur .an,.b.cur .halo{animation:none}}
-@media(max-width:860px){.pray,.two{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.wa{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:560px}nav a{display:none}}
+@media(max-width:860px){.pray,.two{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.wa{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:560px}}
 @media(max-width:600px){.panel{position:relative}#nav{flex-wrap:nowrap;gap:8px}.fig{min-height:500px}select{margin-left:0;width:100%}#nav button{padding:12px 14px;font-size:15px}#reset{margin-left:0!important}.wa{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
+<div class="topbar"><div class="in"><a class="brand" href="#rezar"><svg width="34" height="34" viewBox="0 0 200 200" id="logo"></svg>colo</a><nav class="tabs" aria-label="Seções"><a href="#rezar" data-tab="rezar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.2"/><circle cx="6.5" cy="9" r="1.8"/><circle cx="17.5" cy="9" r="1.8"/><circle cx="7" cy="15" r="1.8"/><circle cx="17" cy="15" r="1.8"/><path d="M12 15v6M9.5 18h5"/></svg><span>Rezar</span></a><a href="#caminho" data-tab="caminho"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-2 4-6 8-8s4-6 8-8"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="4" r="1.6"/></svg><span>Caminho</span></a><a href="#mural" data-tab="mural"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg><span>Mural</span></a><a href="novena.html" data-tab="novena"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2 4.2.4-3.2 2.8 1 4.2L12 12.4 8.2 14.6l1-4.2L6 7.6l4.2-.4z"/><path d="M6 21h12"/></svg><span>Novena</span></a><a href="#mais" data-tab="mais"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg><span>Mais</span></a></nav></div></div>
+<main>
+<div class="panel-tab" data-p="rezar">
 <header class="band hero" style="padding-bottom:clamp(36px,5vw,64px)"><div class="in">
-<nav><span class="brand"><svg width="34" height="34" viewBox="0 0 200 200" id="logo"></svg>colo</span><a href="#caminho">Meu caminho</a><a href="#mural">Mural de intenções</a><a href="#amigo">Amigo de oração</a><a href="#conserto">Conserto</a><a href="#whatsapp">WhatsApp</a></nav>
+
 <h1>Ninguém precisa rezar sozinho.</h1>
 <p class="sub">Toque nas contas e reze com a gente, uma de cada vez. O mistério de hoje já está escolhido.</p>
 <p class="live" id="live" hidden><i></i><span></span></p>
 <p class="juntos">Juntos, já rezamos <b id="juntos">0</b> terços e <b id="juntos-d">0</b> dezenas em 2026.</p>
+<a class="novbanner" href="novena.html" id="novbanner" hidden><b>Novena de Natal</b><span id="novtxt">De 16 a 24 de dezembro, em família</span><i>→</i></a>
 <div class="pray">
  <div class="fig" id="fig">
   <div class="modos" role="group" aria-label="O que rezar"><button data-modo="terco" aria-pressed="true">Terço</button><button data-modo="dezena" aria-pressed="false">Uma dezena</button></div>
@@ -182,7 +208,9 @@ ul.med b{display:block;font-size:15px}ul.med small{color:var(--soft);font-size:1
  </div>
 </div>
 </div></header>
+</div>
 
+<div class="panel-tab" data-p="caminho">
 <section class="band caminho" id="caminho"><div class="in">
  <div class="cm-top">
   <div><h2>Meu caminho</h2><p class="lead" id="cm-hoje"></p></div>
@@ -204,7 +232,9 @@ ul.med b{display:block;font-size:15px}ul.med small{color:var(--soft);font-size:1
   <div><h3>Medalhas</h3><ul class="med" id="cm-med"></ul></div>
  </div>
 </div></section>
+</div>
 
+<div class="panel-tab" data-p="mural">
 <section class="band" id="mural"><div class="in">
  <div class="mhead"><div><h2>Mural de intenções</h2><p class="lead">Deixe pelo que você quer rezar. Quem passar por aqui reza por você, e você pode rezar por alguém também.</p></div><button class="pri" id="abrir">Deixar minha intenção</button></div>
  <div id="mlist" class="mgrid"><div class="empty"><b>Carregando o mural…</b></div></div>
@@ -216,9 +246,12 @@ ul.med b{display:block;font-size:15px}ul.med small{color:var(--soft);font-size:1
  </ul>
  <p class="fine">Está passando por um momento muito difícil? O CVV atende 24 horas, de graça, pelo telefone <b>188</b> ou em cvv.org.br. Em emergência, ligue 192 ou 190.</p>
 </div></section>
+</div>
 
 
 
+<div class="panel-tab" data-p="mais">
+<div class="band mais-top" style="padding-bottom:0"><div class="in"><h2>Mais do Colo</h2><div class="chips"><a href="#amigo">Amigo de oração</a><a href="#historias">Histórias</a><a href="#conserto">Conserto</a><a href="#whatsapp">WhatsApp</a><a href="#dados">Seus dados</a></div></div></div>
 <section class="band" id="amigo" style="background:color-mix(in srgb,var(--gold) 9%,var(--bg))"><div class="in">
  <span class="soon">Sorteio todo dia 1º</span>
  <h2>Amigo de oração</h2>
@@ -228,7 +261,7 @@ ul.med b{display:block;font-size:15px}ul.med small{color:var(--soft);font-size:1
  <p class="fine">Só entra no sorteio quem se inscrever. O contato só é trocado quando as duas pessoas disserem sim. Para participar é preciso ter 18 anos ou mais.</p>
 </div></section>
 
-<section class="band"><div class="in two">
+<section class="band" id="historias"><div class="in two">
  <div><h2>Conte a sua história</h2><p class="lead">Uma graça alcançada, um terço que passou de avó para neta, uma oração que segurou você num dia difícil. Histórias assim fazem outra pessoa voltar a rezar.</p></div>
  <div class="empty"><b>As histórias vão morar aqui</b>Cada uma é lida antes de entrar, e você escolhe se aparece com seu primeiro nome ou como anônima.</div>
 </div></section>
@@ -256,10 +289,12 @@ ul.med b{display:block;font-size:15px}ul.med small{color:var(--soft);font-size:1
  </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="in card">
+<section class="band" id="dados" style="padding-top:0"><div class="in card">
  <h3>Seus dados, com cuidado</h3>
  <p>Intenção de oração diz respeito à sua fé, e a lei trata isso como dado sensível. Por isso a gente só guarda o que você escrever com o seu consentimento, usa só para o mural e o amigo de oração, nunca vende nem empresta, e apaga quando você pedir.</p>
 </div></section>
+</div>
+</main>
 
 <footer class="band" style="padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))"><div class="in">
  <span><b style="font:700 22px Fraunces,serif;color:#fff">colo</b> · terços de pedras naturais</span>
@@ -284,6 +319,22 @@ document.querySelectorAll('.flogo').forEach(e=>e.innerHTML=document.getElementBy
 }
 </script>
 <script src="terco.js"></script>
+<script>
+{
+const ALIAS={amigo:'mais',historias:'mais',conserto:'mais',whatsapp:'mais',dados:'mais'};
+const panels=[...document.querySelectorAll('.panel-tab')];
+function rota(){
+ const h=(location.hash||'#rezar').slice(1);let t=ALIAS[h]||h;
+ if(!panels.some(p=>p.dataset.p==t))t='rezar';
+ panels.forEach(p=>p.classList.toggle('on',p.dataset.p==t));
+ document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.tab==t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(ALIAS[h]){const el=document.getElementById(h);if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),30)}else scrollTo(0,0);
+ document.title=({rezar:'Colo · Rezar junto',caminho:'Colo · Meu caminho',mural:'Colo · Mural de intenções',mais:'Colo · Mais'})[t];
+}
+addEventListener('hashchange',rota);rota();
+const d=new Date();if(d.getMonth()==11&&d.getDate()<=24){const b=document.getElementById('novbanner');b.hidden=false;const n=d.getDate();document.getElementById('novtxt').textContent=n<16?`Começa em ${16-n} ${16-n==1?'dia':'dias'}, no dia 16. Prepare a família.`:`Hoje é a ${n-15}ª noite. Toque para rezar.`}
+}
+</script>
 <script src="config.js"></script>
 <script async src="https://tally.so/widgets/embed.js"></script>
 <script type="module" src="vivo.js"></script>

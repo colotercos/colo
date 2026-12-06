@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Novena de Natal em família, de 16 a 24 de dezembro: leitura, reflexão, prece, gesto, canto e um presépio que se monta a cada noite. colo · terços de pedras naturais.">
+<title>Colo · Novena de Natal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+.topbar{background:var(--navy);color:var(--cream);position:sticky;top:0;z-index:20;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid #33435f}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.topbar .in{display:flex;align-items:center;gap:16px;min-height:60px}
+.topbar .brand{display:flex;align-items:center;gap:10px;font:700 24px Fraunces,serif;color:var(--cream);text-decoration:none;margin-right:auto}
+.tabs{display:flex;gap:4px}
+.tabs a{display:flex;align-items:center;gap:7px;color:#b9c1d1;text-decoration:none;font:700 15px Nunito,sans-serif;padding:9px 13px;border-radius:999px}
+.tabs a:hover{color:#fff;background:#2e3e5c}
+.tabs a[aria-current=page]{background:var(--cream);color:var(--navy)}
+
+@media(max-width:860px){.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);border-top:1px solid #33435f;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs a{flex-direction:column;gap:2px;font-size:12px;padding:6px 8px;border-radius:12px;min-width:58px}
+.tabs a[aria-current=page]{background:#33456a;color:#fff}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.topbar .in{min-height:54px}}
+
+/* VOICE occasion, hushed and warm: a family gathering around a candle
+   IDEA the presépio montado aos poucos, one figure per night, like Brazilian homes do
+   PICTURE the nativity scene that fills itself in as each night of the novena is prayed
+   COLOUR night navy #24324A, candle gold #E9B75A, cream #F3EEE4, a touch of green
+   TYPE Fraunces + Nunito (Colo brand)
+   LAYOUT laptop: title and progress left, presépio right; phone: title, presépio, days */
+:root{color-scheme:light dark;--bg:light-dark(#F3EEE4,#141b28);--card:light-dark(#fffdf8,#1d2637);--ink:light-dark(#24324A,#efe9dd);--soft:light-dark(#5d6577,#b3b0a8);--line:light-dark(#e2d6c1,#33405a);--navy:#24324A;--gold:#B8935A;--candle:#E9B75A;--cream:#F3EEE4;--green:#4f7a5c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.015em}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.hero{background:var(--navy);color:var(--cream);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,48px))}
+.hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.brand{font:700 20px Fraunces,serif;color:#e3c48f;display:block;margin-bottom:18px}
+.hero h1{font-size:clamp(36px,5vw,54px);color:#fff;margin-bottom:12px}
+.hero p{color:#cfc6b6;max-width:52ch}
+.prog{margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.velas{display:flex;gap:6px}
+.velas i{width:14px;height:30px;border-radius:3px;background:#3b4a68;position:relative}
+.velas i.ok{background:var(--cream)}
+.velas i.ok::after{content:"";position:absolute;left:50%;top:-12px;width:8px;height:12px;margin-left:-4px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--candle);box-shadow:0 0 10px var(--candle)}
+.prog span{color:#e8e1d3;font-size:15px}
+.cena{background:#1a2538;border-radius:22px;overflow:hidden}
+.cena svg{display:block;width:100%;height:auto}
+.cena .f{transition:opacity .7s}
+.cena .off{opacity:.13}
+.cena .off *{fill:none!important;stroke:#8fa0c0;stroke-width:1.5}
+.legenda{padding:10px 16px 14px;font-size:14px;color:#aab3c5}
+.dias{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin-top:6px}
+.dias button{scroll-snap-align:start;flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 14px;min-width:92px;text-align:left;cursor:pointer;font:600 14px Nunito,sans-serif}
+.dias button b{display:block;font:700 20px Fraunces,serif}
+.dias button[aria-current=true]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.dias button.ok::after{content:"rezado";display:block;font-size:12px;color:var(--green);font-weight:700}
+.dias button[aria-current=true].ok::after{color:#9fd3ad}
+.dia{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,4vw,48px);margin-top:18px}
+.tag{font:700 14px Nunito;color:#8a6a3a}
+.dia h2{font-size:clamp(28px,3.6vw,40px);margin:4px 0 10px}
+.ant{font:400 italic 19px/1.5 Fraunces,serif;border-left:3px solid var(--candle);padding-left:14px;margin:14px 0 18px}
+.dia h3{font-size:19px;margin:20px 0 6px}
+.dia p{max-width:66ch}
+.ref{font-weight:700;color:var(--gold)}
+.lado{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{font-size:16px;color:var(--soft)}
+.musica{display:flex;gap:10px;align-items:flex-start}
+.musica svg{flex:none;margin-top:3px}
+button.feito{font:700 16px Nunito,sans-serif;border:0;border-radius:999px;padding:13px 20px;min-height:48px;cursor:pointer;background:var(--navy);color:#fff;width:100%}
+button.feito[aria-pressed=true]{background:var(--green)}
+button:focus-visible{outline:3px solid var(--candle);outline-offset:2px}
+.roteiro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:18px}
+.roteiro .card b{font:700 26px Fraunces,serif;color:var(--gold);display:block;line-height:1;margin-bottom:6px}
+.fixa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:10px}
+.fixa p{margin-top:8px}
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.lista ul{list-style:none;padding:0;margin-top:8px}
+.lista li{padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+.lista li:last-child{border-bottom:0}
+.lista li small{display:block;color:var(--soft);font-size:14px}
+.sec h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:8px}
+.lead{color:var(--soft);max-width:66ch}
+footer{background:var(--navy);color:#cfc6b6;font-size:15px}
+@media(max-width:860px){.hgrid,.dia,.fixa{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:12px}
+details.acc>summary{cursor:pointer;list-style:none;padding:18px 20px;font:700 20px Fraunces,serif;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"+";margin-left:auto;font:700 24px Nunito;color:var(--gold)}
+details.acc[open]>summary::after{content:"–"}
+details.acc>summary small{font:400 15px Nunito;color:var(--soft)}
+details.acc .body{padding:0 20px 20px}
+.hero{padding-top:clamp(24px,3vw,40px)!important;margin-top:0!important;padding-bottom:clamp(24px,3vw,40px)}
+.hero h1{font-size:clamp(32px,4.4vw,48px)}
+.cena svg{max-height:300px}
+@media(max-width:860px){.cena svg{max-height:230px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="in"><a class="brand" href="./#rezar"><svg width="34" height="34" viewBox="0 0 200 200" id="logo"></svg>colo</a><nav class="tabs" aria-label="Seções"><a href="./#rezar" data-tab="rezar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.2"/><circle cx="6.5" cy="9" r="1.8"/><circle cx="17.5" cy="9" r="1.8"/><circle cx="7" cy="15" r="1.8"/><circle cx="17" cy="15" r="1.8"/><path d="M12 15v6M9.5 18h5"/></svg><span>Rezar</span></a><a href="./#caminho" data-tab="caminho"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-2 4-6 8-8s4-6 8-8"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="4" r="1.6"/></svg><span>Caminho</span></a><a href="./#mural" data-tab="mural"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg><span>Mural</span></a><a href="novena.html" data-tab="novena" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2 4.2.4-3.2 2.8 1 4.2L12 12.4 8.2 14.6l1-4.2L6 7.6l4.2-.4z"/><path d="M6 21h12"/></svg><span>Novena</span></a><a href="./#mais" data-tab="mais"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg><span>Mais</span></a></nav></div></div>
+<header class="band hero"><div class="in hgrid">
+ <div>
+  <h1>Novena de Natal em família</h1>
+  <p>Nove noites, de 16 a 24 de dezembro, para preparar o coração e a casa para o Menino. Cada noite rezada coloca uma peça no presépio.</p>
+  <div class="prog"><div class="velas" id="velas"></div><span id="progtxt"></span></div>
+ </div>
+ <div class="cena"><svg id="presepio" viewBox="0 0 600 360" role="img" aria-label="Presépio que se completa a cada noite da novena"></svg><div class="legenda" id="legenda"></div></div>
+</div></header>
+
+<section class="band"><div class="in">
+ <div class="dias" id="dias" role="tablist" aria-label="Noites da novena"></div>
+ <div class="dia" id="dia"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+ <details class="acc"><summary>Como preparar cada encontro <small>30 a 40 minutos</small></summary><div class="body"><p class="lead" style="margin-bottom:10px">Pode ser em casa, na casa de um vizinho ou de um avô. Combine quem lê, quem puxa o canto e quem conduz.</p><div class="roteiro">
+  <div class="card"><b>1</b><h3>Acenda a vela</h3><p>Uma vela no centro, perto do presépio. Ela lembra que Jesus é a luz que chega.</p></div>
+  <div class="card"><b>2</b><h3>Oração inicial e canto</h3><p>A mesma oração todas as noites, logo abaixo. Depois, o canto de abertura.</p></div>
+  <div class="card"><b>3</b><h3>Palavra e conversa</h3><p>Alguém lê a passagem do dia. A reflexão é curta; o melhor vem da pergunta para a conversa.</p></div>
+  <div class="card"><b>4</b><h3>Preces e gesto</h3><p>Cada um diz uma intenção. Combinem o gesto concreto do dia para fazer até a noite seguinte.</p></div>
+  <div class="card"><b>5</b><h3>Peça do presépio</h3><p>Coloquem juntos a peça da noite. As crianças adoram ser as responsáveis.</p></div>
+  <div class="card"><b>6</b><h3>Oração final e partilha</h3><p>Pai-Nosso, Ave-Maria, Glória, o abraço da paz. Se der, um cafezinho no fim.</p></div>
+ </div>
+</div></details>
+ <details class="acc"><summary>Orações de todas as noites</summary><div class="body"><div class="fixa">
+  <div><h3>Oração inicial</h3>
+   <p><b>Todos:</b> Em nome do Pai, e do Filho, e do Espírito Santo. Amém.</p>
+   <p><b>Quem conduz:</b> Vem, Senhor Jesus! Nesta noite nos reunimos como família para esperar a tua chegada. Ilumina a nossa casa, acalma o que está agitado em nós e ensina-nos a preparar um lugar para ti, como Maria e José prepararam.</p>
+   <p><b>Todos:</b> Vem, Senhor Jesus, e fica com a gente. Amém.</p></div>
+  <div><h3>Oração final</h3>
+   <p>Rezem juntos o <b>Pai-Nosso</b>, uma <b>Ave-Maria</b> e o <b>Glória ao Pai</b>.</p>
+   <p><b>Quem conduz:</b> Senhor, que esta luz que acendemos hoje continue acesa em nós amanhã. Abençoa esta casa, quem mora nela e quem nos visita. Abençoa quem está sozinho neste Natal e quem já partiu e mora no teu colo.</p>
+   <p><b>Todos:</b> Amém. Em nome do Pai, e do Filho, e do Espírito Santo.</p>
+   <p>Terminem com um abraço da paz.</p></div>
+ </div>
+</div></details>
+ <details class="acc"><summary>Sugestões de músicas <small>Advento, Natal e ceia</small></summary><div class="body"><div class="lista">
+  <div class="card"><h3>Para abrir os encontros (Advento)</h3><ul>
+   <li>Ó vem, Senhor, não tardes mais<small>Canto de espera, bom para a primeira noite</small></li>
+   <li>Das alturas orvalhem os céus<small>Versão do antigo "Rorate caeli"</small></li>
+   <li>Senhor, vem salvar teu povo</li>
+   <li>Vem, o Senhor com o teu povo caminhar</li>
+   <li>Como o sol nasce da aurora</li></ul></div>
+  <div class="card"><h3>Para cantar juntos (Natal)</h3><ul>
+   <li>Noite Feliz<small>Composta em 1818 na Áustria, a mais cantada do mundo</small></li>
+   <li>Ó Vinde, Adoremos<small>O antigo "Adeste Fideles"</small></li>
+   <li>Vinde, Cristãos<small>Tradicional nas igrejas do Brasil</small></li>
+   <li>Bate o Sino Pequenino</li>
+   <li>Eis que veio o Senhor</li></ul></div>
+  <div class="card"><h3>Para ouvir em silêncio</h3><ul>
+   <li>Ave Maria, de Schubert</li>
+   <li>Ave Maria, de Bach e Gounod</li>
+   <li>Jesus, Alegria dos Homens, de Bach</li>
+   <li>Aleluia, do oratório "Messias", de Händel</li>
+   <li>Noite Feliz, em versão instrumental<small>Boa para o momento de colocar a peça no presépio</small></li></ul></div>
+  <div class="card"><h3>Para a ceia</h3><ul>
+   <li>Boas Festas, de Assis Valente</li>
+   <li>Natal das Crianças, de Blecaute</li>
+   <li>Então é Natal, com Simone</li>
+   <li>Noite Feliz, na versão da família reunida</li></ul></div>
+ </div>
+</div></details>
+</div></section>
+
+<footer class="band" style="padding-block:26px calc(26px + env(safe-area-inset-bottom,0px))"><div class="in"><b style="font:700 20px Fraunces,serif;color:#fff">colo</b> · terços de pedras naturais · Leituras conforme a liturgia dos dias 17 a 24 de dezembro.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const D=[
+ {d:16,t:'A promessa da luz',ant:'O povo que andava nas trevas viu uma grande luz.',ref:'Isaías 9,1-6',ref2:'Is 9,1-6',
+  r:'Antes de qualquer presépio, houve uma promessa. Num tempo escuro, o profeta Isaías anunciou que uma criança nasceria e traria luz, paz e alegria. Começamos a novena assim: admitindo nossos cantos escuros e acreditando que a luz já está a caminho.',
+  q:'O que anda escuro na nossa casa ou no nosso coração, e que a gente quer entregar a Jesus neste Natal?',
+  p:'Senhor, ilumina quem vive dias escuros: os doentes, os desempregados, os que estão sozinhos.',g:'Ligar ou mandar mensagem para alguém que está passando por um momento difícil.',
+  c:'Ó vem, Senhor, não tardes mais',pe:'O estábulo',pd:'Montem a base do presépio: o estábulo, ainda vazio, esperando.'},
+ {d:17,t:'Ó Sabedoria',ant:'Ó Sabedoria, que saístes da boca do Altíssimo, vinde ensinar-nos o caminho da prudência.',ref:'Mateus 1,1-17',ref2:'Mt 1,1-17',
+  r:'Hoje começam as antífonas do Ó, rezadas pela Igreja há mais de mil anos nos dias antes do Natal. A leitura é uma lista de nomes: a família de Jesus. Tem gente santa e gente complicada nela, como em toda família. Deus escreve a salvação com a história real das pessoas.',
+  q:'Que história de fé da nossa família a gente quer contar para os mais novos?',
+  p:'Senhor, abençoa os nossos antepassados e todos os que nos ensinaram a rezar.',g:'Contar às crianças uma história dos avós ou bisavós.',
+  c:'Das alturas orvalhem os céus',pe:'O boi e o burro',pd:'Coloquem o boi e o burro, que aquecem o lugar onde Jesus vai nascer.'},
+ {d:18,t:'Ó Adonai',ant:'Ó Adonai, guia da casa de Israel, vinde resgatar-nos com o vosso braço poderoso.',ref:'Mateus 1,18-24',ref2:'Mt 1,18-24',
+  r:'José não entendeu tudo, mas confiou. Acordou do sonho e fez o que o anjo pediu. Ele não fala nenhuma palavra no Evangelho, mas cuida, protege e obedece. Hoje é dia de lembrar dos pais, padrastos, avôs e tios que cuidam em silêncio.',
+  q:'Quem cuidou da gente sem esperar nada em troca?',
+  p:'Senhor, abençoa os pais e todos os que cuidam de uma família, especialmente os que estão cansados.',g:'Agradecer, em voz alta, a alguém da casa por um cuidado que costuma passar despercebido.',
+  c:'Senhor, vem salvar teu povo',pe:'São José',pd:'Coloquem São José, o guardião da família.'},
+ {d:19,t:'Ó Raiz de Jessé',ant:'Ó Raiz de Jessé, sinal erguido diante dos povos, vinde libertar-nos, não tardeis.',ref:'Lucas 1,5-25',ref2:'Lc 1,5-25',
+  r:'Zacarias e Isabel já eram idosos e tinham parado de esperar. Deus surpreende justamente aí. Zacarias duvidou e ficou mudo até o filho nascer. Às vezes o silêncio também ensina: o tempo de Deus não é o nosso.',
+  q:'O que a gente já desistiu de pedir? Vale a pena voltar a rezar por isso?',
+  p:'Senhor, sustenta os casais que esperam um filho e quem espera há muito tempo uma resposta.',g:'Passar uma hora do dia sem celular, em silêncio ou em conversa.',
+  c:'Vem, o Senhor com o teu povo caminhar',pe:'Os pastores',pd:'Coloquem os pastores, gente simples que vai ser a primeira a saber.'},
+ {d:20,t:'Ó Chave de Davi',ant:'Ó Chave de Davi, que abris e ninguém fecha, vinde tirar da prisão quem vive nas trevas.',ref:'Lucas 1,26-38',ref2:'Lc 1,26-38',
+  r:'Uma jovem de Nazaré recebe a notícia mais importante da história e responde com uma frase curta: faça-se. O sim de Maria abre a porta para Deus entrar no mundo. Todo dia a gente tem pequenas portas para abrir ou fechar.',
+  q:'Para quem ou para o quê Deus está pedindo o nosso sim agora?',
+  p:'Senhor, dá coragem a quem precisa tomar uma decisão difícil.',g:'Dizer sim a um pedido que a gente vinha adiando.',
+  c:'Como o sol nasce da aurora',pe:'Nossa Senhora',pd:'Coloquem Maria, a mãe que disse sim.'},
+ {d:21,t:'Ó Sol Nascente',ant:'Ó Sol nascente, esplendor da luz eterna, vinde iluminar os que estão nas trevas.',ref:'Lucas 1,39-45',ref2:'Lc 1,39-45',
+  r:'Grávida, Maria não fica em casa: sai depressa para ajudar a prima Isabel. Quando as duas se abraçam, até o bebê se mexe de alegria. Natal tem cheiro de visita, de casa cheia, de gente que vai até o outro.',
+  q:'Quem a gente pode visitar ou ajudar antes do Natal?',
+  p:'Senhor, cuida dos idosos que moram sozinhos e de quem vai passar o Natal no hospital.',g:'Fazer uma visita, mesmo curta, ou levar algo para alguém que precisa.',
+  c:'Noite Feliz (instrumental, ao montar o presépio)',pe:'As ovelhas',pd:'Coloquem as ovelhas, o rebanho que Jesus vai pastorear.'},
+ {d:22,t:'Ó Rei das Nações',ant:'Ó Rei das nações, pedra angular que une os povos, vinde salvar o homem que formastes do barro.',ref:'Lucas 1,46-56',ref2:'Lc 1,46-56',
+  r:'Maria canta. O Magnificat é a oração de quem sabe agradecer: Deus olhou para a pequenez da sua serva. E Ele levanta os humildes e enche de bens os famintos. Agradecer muda o jeito de olhar o ano que passou.',
+  q:'Por quais três coisas deste ano a gente quer agradecer?',
+  p:'Senhor, obrigado por tudo o que recebemos este ano, mesmo pelo que doeu e nos fez crescer.',g:'Escrever um bilhete de agradecimento para alguém da família.',
+  c:'Ó Vinde, Adoremos',pe:'A estrela',pd:'Coloquem a estrela no alto, que guia quem procura Jesus.'},
+ {d:23,t:'Ó Emanuel',ant:'Ó Emanuel, Deus conosco, esperança dos povos, vinde salvar-nos, Senhor nosso Deus.',ref:'Lucas 1,57-66',ref2:'Lc 1,57-66',
+  r:'Nasce João, e todo mundo quer saber: o que será este menino? Zacarias volta a falar. Emanuel quer dizer Deus conosco. Não um Deus distante, mas um Deus que entra na casa, na mesa, na família.',
+  q:'Onde a gente sentiu Deus perto da gente este ano?',
+  p:'Senhor, fica com as famílias divididas e ajuda a fazer as pazes antes do Natal.',g:'Dar o primeiro passo para fazer as pazes com alguém.',
+  c:'Vinde, Cristãos',pe:'O anjo',pd:'Coloquem o anjo, que vai anunciar a grande alegria.'},
+ {d:24,t:'Véspera: a noite chegou',ant:'Hoje sabereis que o Senhor vem, e amanhã vereis a sua glória.',ref:'Lucas 1,67-79',ref2:'Lc 1,67-79',
+  r:'Zacarias canta o Benedictus: o sol que nasce do alto vem iluminar os que estão nas trevas e guiar nossos passos no caminho da paz. Nove noites depois da promessa de luz, chegamos à véspera. A manjedoura está pronta. Falta só Ele.',
+  q:'Que presente a gente quer dar a Jesus neste Natal, que não se compra?',
+  p:'Senhor, abençoa a nossa ceia e quem não tem ceia. Que ninguém fique sem colo nesta noite.',g:'Guardar um prato da ceia ou uma doação para quem precisa.',
+  c:'Noite Feliz, todos juntos',pe:'A manjedoura',pd:'Coloquem a manjedoura com palha. À meia-noite, ou ao voltar da Missa do Galo, o Menino Jesus.'}
+];
+let feitos=(()=>{try{return JSON.parse(localStorage.getItem('colo-novena')||'[]')}catch(e){return[]}})();
+const salva=()=>{try{localStorage.setItem('colo-novena',JSON.stringify(feitos))}catch(e){}};
+const hoje=new Date();let atual=(hoje.getMonth()==11&&hoje.getDate()>=16&&hoje.getDate()<=24)?hoje.getDate()-16:0;
+
+// presépio: cada peça aparece quando a noite é marcada como rezada
+const P=[
+ `<g class="f" data-n="0"><path d="M150 150 L300 70 L450 150 Z" fill="#7a5233"/><path d="M165 150h270v6H165z" fill="#5b3d26"/><rect x="172" y="156" width="14" height="150" fill="#6b4a2e"/><rect x="414" y="156" width="14" height="150" fill="#6b4a2e"/><path d="M186 290h228v16H186z" fill="#c9a768"/><path d="M196 290c20-12 40-8 60 0s40-10 60 0 40-6 60 0 30-8 38 0z" fill="#d9bb7c"/></g>`,
+ `<g class="f" data-n="1"><g transform="translate(200 236)"><ellipse cx="0" cy="22" rx="36" ry="18" fill="#9b7b5a"/><circle cx="-30" cy="6" r="13" fill="#9b7b5a"/><path d="M-40 -4l-8-10M-22 -6l6-10" stroke="#e9e1d0" stroke-width="3" stroke-linecap="round"/><rect x="-24" y="36" width="6" height="14" fill="#7d6247"/><rect x="18" y="36" width="6" height="14" fill="#7d6247"/></g><g transform="translate(262 246)"><ellipse cx="0" cy="18" rx="28" ry="14" fill="#8e8a86"/><circle cx="24" cy="4" r="10" fill="#8e8a86"/><path d="M24 -6l-3-14M30 -4l4-13" stroke="#8e8a86" stroke-width="5" stroke-linecap="round"/></g></g>`,
+ `<g class="f" data-n="2"><g transform="translate(226 220)"><path d="M-22 86 L-14 10 Q0 -4 14 10 L22 86 Z" fill="#8a5a3a"/><path d="M-14 30 L14 30 L18 86 L-18 86Z" fill="#a0714b"/><circle cx="0" cy="-2" r="14" fill="#e6c7a5"/><path d="M-14 -4 Q0 -24 14 -4 Q8 -10 0 -10 Q-8 -10 -14 -4Z" fill="#5b3d26"/><path d="M-26 -10 L-26 86" stroke="#c9a768" stroke-width="4" stroke-linecap="round"/></g></g>`,
+ `<g class="f" data-n="3"><g transform="translate(510 222)"><path d="M-18 84 L-12 12 Q0 0 12 12 L18 84 Z" fill="#6e7f5a"/><circle cx="0" cy="0" r="12" fill="#d9b591"/><path d="M-14 -2 Q0 -20 14 -2 L14 6 L-14 6Z" fill="#c8b48a"/><path d="M24 -18 L24 84 M24 -18 q-12 0 -12 12" fill="none" stroke="#c9a768" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(556 254)"><path d="M-14 52 L-9 8 Q0 0 9 8 L14 52Z" fill="#8a7a5a"/><circle cx="0" cy="-2" r="10" fill="#c9a37f"/></g></g>`,
+ `<g class="f" data-n="4"><g transform="translate(372 236)"><path d="M-30 70 Q-28 8 0 -4 Q28 8 30 70 Z" fill="#3f5f9e"/><path d="M-12 70 Q-10 20 0 14 Q10 20 12 70Z" fill="#e9e1d0"/><circle cx="0" cy="-10" r="13" fill="#e6c7a5"/><path d="M-17 -6 Q-16 -30 0 -30 Q16 -30 17 -6 L13 6 Q0 -24 -13 6Z" fill="#3f5f9e"/></g></g>`,
+ `<g class="f" data-n="5"><g transform="translate(470 300)"><ellipse cx="0" cy="0" rx="22" ry="14" fill="#f3efe6"/><circle cx="-20" cy="-6" r="8" fill="#3a3a3a"/><rect x="-12" y="10" width="4" height="10" fill="#3a3a3a"/><rect x="8" y="10" width="4" height="10" fill="#3a3a3a"/></g><g transform="translate(118 304)"><ellipse cx="0" cy="0" rx="20" ry="12" fill="#f3efe6"/><circle cx="18" cy="-5" r="7" fill="#3a3a3a"/><rect x="-10" y="9" width="4" height="9" fill="#3a3a3a"/><rect x="8" y="9" width="4" height="9" fill="#3a3a3a"/></g></g>`,
+ `<g class="f" data-n="6"><g transform="translate(300 34)"><path d="M0 -20 L5 -6 L20 -6 L8 3 L12 18 L0 9 L-12 18 L-8 3 L-20 -6 L-5 -6Z" fill="#f3d27a"/><path d="M0 22 L-4 60 L0 54 L4 60Z" fill="#f3d27a" opacity=".6"/></g></g>`,
+ `<g class="f" data-n="7"><g transform="translate(110 112)"><path d="M-6 0 Q-46 -22 -52 14 Q-30 4 -8 18Z" fill="#e9e1d0"/><path d="M6 0 Q46 -22 52 14 Q30 4 8 18Z" fill="#e9e1d0"/><path d="M-14 70 L-8 6 Q0 -2 8 6 L14 70Z" fill="#fbf7ee"/><circle cx="0" cy="-6" r="10" fill="#f0d3b2"/><ellipse cx="0" cy="-20" rx="12" ry="3" fill="none" stroke="#f3d27a" stroke-width="2.5"/></g></g>`,
+ `<g class="f" data-n="8"><g transform="translate(300 262)"><path d="M-36 0 L36 0 L26 30 L-26 30Z" fill="#8a5a3a"/><path d="M-32 30 L-38 44 M32 30 L38 44" stroke="#6b4a2e" stroke-width="5" stroke-linecap="round"/><path d="M-36 0 c10-10 20-6 30-2 s22-8 42 2z" fill="#e3c47a"/><g class="bebe"><ellipse cx="0" cy="-6" rx="18" ry="9" fill="#fbf7ee"/><circle cx="-12" cy="-10" r="7" fill="#f0d3b2"/></g></g></g>`
+];
+function cena(){
+ const n=feitos.length;
+ let o=`<defs><radialGradient id="ceu" cx=".5" cy=".15" r=".9"><stop offset="0" stop-color="#34507f"/><stop offset="1" stop-color="#1a2538"/></radialGradient></defs><rect width="600" height="360" fill="url(#ceu)"/>`;
+ let s=7;for(let k=0;k<40;k++){s=s*16807%2147483647;const x=s%600;s=s*16807%2147483647;const y=s%140;o+=`<circle cx="${x}" cy="${y}" r="${(s%3)/2+.6}" fill="#e8e1d3" opacity=".55"/>`}
+ o+=`<path d="M0 306 Q150 292 300 304 T600 300 V360 H0Z" fill="#2c3b2e"/><path d="M0 318 Q160 308 320 318 T600 316 V360 H0Z" fill="#344638"/>`;
+ o+=P.map((g,k)=>feitos.includes(k)?g:g.replace('class="f"','class="f off"')).join('');
+ $('#presepio').innerHTML=o;
+ const b=$('#presepio .bebe');if(b)b.style.display=feitos.length==9?'':'none';
+ $('#legenda').textContent=n==0?'Cada noite rezada coloca uma peça no presépio.':n==9?'O presépio está pronto. Feliz Natal!':`${n} de 9 peças no presépio. Próxima: ${D.find((_,k)=>!feitos.includes(k)).pe.toLowerCase()}.`;
+ $('#velas').innerHTML=D.map((_,k)=>`<i class="${feitos.includes(k)?'ok':''}" title="Dia ${D[k].d}"></i>`).join('');
+ $('#progtxt').textContent=n==0?'Nenhuma noite rezada ainda':n==1?'1 noite rezada':`${n} noites rezadas`;
+}
+function dias(){
+ $('#dias').innerHTML=D.map((x,k)=>`<button role="tab" aria-current="${k==atual}" class="${feitos.includes(k)?'ok':''}" data-k="${k}">${k+1}ª noite<b>${x.d}/12</b></button>`).join('');
+}
+function dia(){
+ const x=D[atual],ok=feitos.includes(atual);
+ $('#dia').innerHTML=`<div>
+  <span class="tag">${atual+1}ª noite · ${x.d} de dezembro</span><h2>${x.t}</h2>
+  <p class="ant">${x.ant}</p>
+  <h3>Leitura: <span class="ref">${x.ref}</span></h3><p>Abram a Bíblia e leiam juntos a passagem. Depois, alguém lê a reflexão.</p>
+  <h3>Reflexão</h3><p>${x.r}</p>
+  <h3>Para a conversa</h3><p>${x.q}</p>
+  <h3>Prece da noite</h3><p>${x.p} <b>Todos: Vem, Senhor Jesus!</b></p>
+ </div>
+ <div class="lado">
+  <div class="card"><h3>Gesto concreto</h3><p>${x.g}</p></div>
+  <div class="card"><h3>Peça do presépio: ${x.pe}</h3><p>${x.pd}</p></div>
+  <div class="card musica"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="#B8935A" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="#B8935A"/><circle cx="17" cy="16" r="3" fill="#B8935A"/></svg><div><h3>Canto da noite</h3><p>${x.c}</p></div></div>
+  <button class="feito" id="feito" aria-pressed="${ok}">${ok?'Noite rezada ✓':'Rezamos esta noite'}</button>
+ </div>`;
+ $('#feito').onclick=()=>{feitos=feitos.includes(atual)?feitos.filter(k=>k!=atual):[...feitos,atual];salva();tudo()};
+}
+function tudo(){cena();dias();dia()}
+$('#dias').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;atual=+b.dataset.k;dias();dia();b.scrollIntoView({block:'nearest',inline:'nearest'})});
+tudo();
+setTimeout(()=>{const b=$(`#dias button[data-k="${atual}"]`);if(b)$('#dias').scrollLeft=b.offsetLeft-20},50);
+}
+</script>
+<script>{let o='';for(let i=0;i<13;i++){const a=(40+i*280/12)*Math.PI/180;o+=`<circle cx="${100+68*Math.cos(a)}" cy="${100+68*Math.sin(a)}" r="${i==0||i==12?9:7}" fill="${i==0||i==12?'#B8935A':'#F3EEE4'}"/>`}document.getElementById('logo').innerHTML=o}</script>
+</body>
+</html>

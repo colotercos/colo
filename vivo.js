@@ -4,7 +4,6 @@
 const C = window.COLO || {};
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const G = 'https://www.gstatic.com/firebasejs/10.12.2/';
 
 // links do Tally
 document.querySelectorAll('a.tally').forEach(a => { if (C.amigo) { a.href = C.amigo; a.target = '_blank'; a.rel = 'noopener'; } else a.hidden = true; });
@@ -14,15 +13,7 @@ $('#abrir').onclick = () => {
   else location.href = 'https://tally.so/r/' + C.intencao;
 };
 
-// Firebase (opcional: sem ele a página funciona, só sem contadores)
-let db = null, F = null;
-if (C.firebase && C.firebase.apiKey) {
-  try {
-    const app = await import(G + 'firebase-app.js');
-    F = await import(G + 'firebase-database.js');
-    db = F.getDatabase(app.initializeApp(C.firebase));
-  } catch (e) { db = null; }
-}
+import { db, F } from './fb.js';
 
 // quem está com o terço aberto agora (número real)
 function live(n) {

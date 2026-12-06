@@ -34,7 +34,7 @@ nav a:hover{color:#fff}
 .hero h1{font-size:clamp(34px,5vw,54px);color:#fff;margin:26px 0 8px;max-width:16ch}
 .hero .sub{color:#cfc6b6;max-width:56ch}
 .pray{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:28px;align-items:stretch}
-.fig{position:relative;min-height:440px;background:#1d2a40;border-radius:22px}
+.fig{position:relative;min-height:600px;background:#1d2a40;border-radius:22px}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .fig .hint{position:absolute;left:18px;bottom:14px;font-size:13px;color:#9fa7b8}
 .bead{cursor:pointer;transition:r .2s}
@@ -86,29 +86,124 @@ footer a{color:#e3c48f}
 .int button{align-self:flex-start;min-height:40px;padding:8px 16px;font-size:15px}
 .int button.feito{background:color-mix(in srgb,var(--gold) 25%,transparent);color:light-dark(#6d5226,#e3c48f);box-shadow:none}
 .mrules{margin-top:24px;max-width:760px}
-@media(max-width:860px){.pray,.two{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.wa{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:360px}nav a{display:none}}
-@media(max-width:600px){.panel{position:relative}#nav{flex-wrap:nowrap;gap:8px}.fig{min-height:330px}select{margin-left:0;width:100%}#nav button{padding:12px 14px;font-size:15px}#reset{margin-left:0!important}.wa{grid-template-columns:minmax(0,1fr)}}
+.juntos{margin-top:10px;color:#cfc6b6;font-size:15px}.juntos b{color:#f0c674;font-weight:700}
+.fig{background:radial-gradient(120% 90% at 50% 30%,#2a3a58 0%,#1b2639 60%,#141c2b 100%);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.fig svg#ros{position:absolute;inset:44px 8px 30px;width:calc(100% - 16px);height:calc(100% - 74px)}
+.modos{position:absolute;top:12px;left:12px;z-index:2;display:flex;background:#0f1726;border-radius:999px;padding:4px}
+.modos button{background:transparent;color:#aab3c5;border:0;border-radius:999px;padding:8px 14px;min-height:36px;font:700 14px Nunito,sans-serif;cursor:pointer}
+.modos button[aria-pressed=true]{background:#F3EEE4;color:#24324A}
+.fio{stroke:#3e4f70;stroke-width:1.6}
+#luz{stroke:#f0c674;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .8s ease;opacity:.95}
+.b{cursor:pointer}
+.b .an{transform-box:fill-box;transform-origin:center}
+.b .halo{opacity:0;transition:opacity .5s}
+.b .lt{opacity:0;transition:opacity .5s}
+.b.done .lt,.b.cur .lt{opacity:1}
+.b.done .halo{opacity:.3}
+.b.cur .halo{opacity:1;animation:resp 2.6s ease-in-out .7s infinite}
+.b.cur .an{animation:salta .75s cubic-bezier(.28,1.6,.5,1) both}
+@keyframes salta{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-18px) scale(1.4)}100%{transform:translateY(0) scale(1.2)}}
+@keyframes resp{50%{opacity:.5}}
+#festa{position:absolute;inset:0;z-index:3;background:#141c2bd9;display:grid;place-items:center;cursor:default}
+#festa canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fbox{position:relative;text-align:center;padding:24px;max-width:340px;color:#F3EEE4}
+.fbox h3{font:700 34px Fraunces,serif;color:#fff;margin:10px 0 6px}
+.fbox p{color:#d8cfbf;margin-bottom:16px}
+.fbox .flogo{position:static;display:block;width:54px;height:54px;margin:0 auto}
+#festa .pri{background:#f0c674;color:#24324A}
+.sec2{background:transparent;color:#F3EEE4;box-shadow:inset 0 0 0 1.5px #6b7a99}
+#dots{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 2px}
+#dots i{width:13px;height:13px;border-radius:50%;background:#e3d8c4;transition:background .3s,box-shadow .3s}
+#dots i.ok{background:#c49a5c}
+#dots i.now{background:#f0c674;box-shadow:0 0 0 4px #f0c67455}
+#dots b{margin-left:auto;font:700 30px Fraunces,serif;color:#24324A}
+#dots small{font-size:16px;color:#8a7a60}
+.linkb{background:none;border:0;color:#8a6a3a;font:700 14px Nunito,sans-serif;text-decoration:underline;cursor:pointer;padding:10px 0 0;min-height:auto;align-self:flex-start}
+body.sem-texto #txt{display:none}
+body.sem-texto .panel .bar{margin-top:18px}
+.caminho{background:color-mix(in srgb,var(--navy) 6%,var(--bg))}
+.cm-top{display:flex;gap:24px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.nivel{background:var(--navy);color:var(--cream);border-radius:20px;padding:18px 22px;min-width:min(100%,300px)}
+.nivel span{font-size:14px;color:#aab3c5;display:block}
+.nivel>b{font:700 30px Fraunces,serif;color:#fff;display:block}
+.nivel .bar{background:#33435f;margin:10px 0 6px}
+.nivel small{color:#cfc6b6;font-size:14px}
+.nivel .pts{margin-top:8px;font-size:15px;color:#cfc6b6}.nivel .pts b{color:#f0c674;font-size:20px}
+.cm-pede,.cm-conta{margin-top:18px;max-width:760px}
+.cm-conta{display:flex;flex-direction:column;gap:8px;color:var(--soft)}
+.cm-grid{display:grid;grid-template-columns:1.6fr repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.cm-grid .card b{display:block;font:700 40px Fraunces,serif;color:var(--ink);line-height:1}
+.cm-grid .card span{display:block;color:var(--soft);font-size:15px;margin-top:6px}
+.cm-grid .seq{display:flex;gap:16px;align-items:center;background:var(--navy);border-color:var(--navy)}
+.cm-grid .seq b{color:#fff;font-size:56px}.cm-grid .seq span{color:#e8e1d3;font-size:17px}.cm-grid .seq small{color:#aab3c5;font-size:13px}
+.cm-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px}
+.mapa{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:10px}
+.mapa i,.lg{display:inline-block;aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.lg{width:12px;vertical-align:-1px;margin-left:8px}
+.h1{background:#e9cf95!important}.h2{background:#d4a650!important}.h3{background:#a7772c!important}.hd{background:#c9d3e6!important}
+table.pt{border-collapse:collapse;margin-top:8px;min-width:240px}
+table.pt td{padding:8px 4px;border-bottom:1px solid var(--line)}table.pt td+td{text-align:right;font-weight:700;color:var(--gold)}
+ul.med{list-style:none;padding:0;margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+ul.med li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;opacity:.62}
+ul.med li.ok{opacity:1;border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+ul.med .md{flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2f0ec,#bdb6aa)}
+ul.med li.ok .md{background:radial-gradient(circle at 35% 30%,#fff6dc,#f0c674 45%,#b7832f);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 25%,transparent)}
+ul.med b{display:block;font-size:15px}ul.med small{color:var(--soft);font-size:13px;line-height:1.35;display:block}
+@media(max-width:860px){.cm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cm-grid .seq{grid-column:1/-1}.cm-two{grid-template-columns:minmax(0,1fr)}.fig{min-height:520px}}
+@media(prefers-reduced-motion:reduce){.b.cur .an,.b.cur .halo{animation:none}}
+@media(max-width:860px){.pray,.two{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.wa{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:560px}nav a{display:none}}
+@media(max-width:600px){.panel{position:relative}#nav{flex-wrap:nowrap;gap:8px}.fig{min-height:500px}select{margin-left:0;width:100%}#nav button{padding:12px 14px;font-size:15px}#reset{margin-left:0!important}.wa{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
 <header class="band hero" style="padding-bottom:clamp(36px,5vw,64px)"><div class="in">
-<nav><span class="brand"><svg width="34" height="34" viewBox="0 0 200 200" id="logo"></svg>colo</span><a href="#mural">Mural de intenções</a><a href="#amigo">Amigo de oração</a><a href="#conserto">Conserto</a><a href="#whatsapp">WhatsApp</a></nav>
+<nav><span class="brand"><svg width="34" height="34" viewBox="0 0 200 200" id="logo"></svg>colo</span><a href="#caminho">Meu caminho</a><a href="#mural">Mural de intenções</a><a href="#amigo">Amigo de oração</a><a href="#conserto">Conserto</a><a href="#whatsapp">WhatsApp</a></nav>
 <h1>Ninguém precisa rezar sozinho.</h1>
 <p class="sub">Toque nas contas e reze com a gente, uma de cada vez. O mistério de hoje já está escolhido.</p>
 <p class="live" id="live" hidden><i></i><span></span></p>
+<p class="juntos">Juntos, já rezamos <b id="juntos">0</b> terços e <b id="juntos-d">0</b> dezenas em 2026.</p>
 <div class="pray">
- <div class="fig" id="fig"><svg id="ros" role="img" aria-label="Terço interativo"></svg><span class="hint">Toque em qualquer conta para ir até ela</span></div>
+ <div class="fig" id="fig">
+  <div class="modos" role="group" aria-label="O que rezar"><button data-modo="terco" aria-pressed="true">Terço</button><button data-modo="dezena" aria-pressed="false">Uma dezena</button></div>
+  <svg id="ros" role="img" aria-label="Terço interativo: toque para passar a conta"></svg>
+  <span class="hint">Toque no terço para passar a conta</span>
+  <div id="festa" hidden><canvas></canvas><div class="fbox"><svg width="54" height="54" viewBox="0 0 200 200" class="flogo"></svg><h3></h3><p id="festa-msg"></p><div class="ctr" style="justify-content:center"><button id="festa-ok" class="pri">Amém</button><a href="#caminho" class="btn sec2">Ver meu caminho</a></div></div></div>
+ </div>
  <div class="panel" aria-live="polite">
-  <div class="ctr" style="position:static;padding:0;margin-bottom:12px"><span class="myst" id="myst"></span><select id="sel" aria-label="Mistérios"><option value="0">Gozosos</option><option value="1">Dolorosos</option><option value="2">Gloriosos</option><option value="3">Luminosos</option></select></div>
+  <div class="ctr" style="padding:0;margin-bottom:10px"><span class="myst" id="myst"></span><select id="sel" aria-label="Mistérios"><option value="0">Gozosos</option><option value="1">Dolorosos</option><option value="2">Gloriosos</option><option value="3">Luminosos</option></select></div>
   <h3 id="st"></h3><div class="count" id="cnt"></div>
+  <div id="dots" hidden></div>
   <div class="txt" id="txt"></div>
   <div class="bar"><i id="pb"></i></div>
-  <div class="ctr" id="nav"><button class="sec" id="prev">← Voltar</button><button class="pri" id="next">Próxima conta →</button><button class="sec" id="reset" style="margin-left:auto" aria-label="Recomeçar">↺</button></div>
+  <div class="ctr" id="nav"><button class="sec" id="prev" aria-label="Voltar uma conta">←</button><button class="pri" id="next" style="flex:1">Próxima conta</button><button class="sec" id="reset" aria-label="Recomeçar">↺</button></div>
+  <button class="linkb" id="ocultar">Esconder as orações</button>
  </div>
 </div>
 </div></header>
+
+<section class="band caminho" id="caminho"><div class="in">
+ <div class="cm-top">
+  <div><h2>Meu caminho</h2><p class="lead" id="cm-hoje"></p></div>
+  <div class="nivel"><span>Seu nível</span><b id="cm-nivel">Conta</b><div class="bar"><i id="cm-bar"></i></div><small id="cm-prox"></small><div class="pts"><b id="cm-pts">0</b> pontos</div></div>
+ </div>
+ <div class="card cm-pede" id="cm-pede" hidden><h3>Guardar o seu caminho?</h3><p>A gente guarda só quantos terços e dezenas você rezou e em que dias, para mostrar suas sequências e medalhas. Sem nome, sem telefone. Você pode apagar tudo quando quiser.</p><div class="ctr" style="margin-top:12px"><button class="pri" id="cm-sim">Sim, guardar</button><button class="sec" id="cm-nao">Só neste aparelho</button></div></div>
+ <div class="cm-conta" id="cm-conta" hidden><p id="cm-quem"></p><div class="ctr"><button class="pri" id="cm-google">Entrar com Google</button><button class="linkb" id="cm-apagar">Apagar meu caminho</button></div></div>
+ <div class="cm-grid">
+  <div class="card seq"><svg viewBox="0 0 40 60" width="34" height="52" aria-hidden="true"><path d="M20 4c6 9 12 14 12 24a12 12 0 0 1-24 0c0-6 3-9 6-12 0 5 2 8 5 8-3-7 0-14 1-20z" fill="#f0c674"/><rect x="12" y="40" width="16" height="18" rx="2" fill="#F3EEE4"/></svg><div><b id="cm-seq">0</b><span id="cm-seq-l">dias seguidos</span><small>com pelo menos um terço por dia</small></div></div>
+  <div class="card"><b id="cm-ano">0</b><span id="cm-ano-l">terços em 2026</span></div>
+  <div class="card"><b id="cm-sem">0</b><span id="cm-sem-l">semanas seguidas</span></div>
+  <div class="card"><b id="cm-mes">0</b><span id="cm-mes-l">meses seguidos</span></div>
+  <div class="card"><b id="cm-dz">0</b><span id="cm-dz-l">dezenas avulsas</span></div>
+ </div>
+ <div class="cm-two">
+  <div><h3>Suas últimas 20 semanas</h3><div class="mapa" id="cm-mapa"></div><p class="fine"><i class="lg h1"></i> 1 terço <i class="lg h2"></i> 2 <i class="lg h3"></i> 3 ou mais <i class="lg hd"></i> só dezena</p>
+   <h3 style="margin-top:22px">Como somar pontos</h3><table class="pt"><tr><td>Terço completo</td><td>10</td></tr><tr><td>Dezena avulsa</td><td>2</td></tr><tr><td>Cada medalha</td><td>50</td></tr></table>
+   <p class="fine">O terço conta a partir de 8 minutos de oração, e a dezena a partir de 1 minuto e meio. É o tempo de rezar com calma, conta por conta.</p></div>
+  <div><h3>Medalhas</h3><ul class="med" id="cm-med"></ul></div>
+ </div>
+</div></section>
 
 <section class="band" id="mural"><div class="in">
  <div class="mhead"><div><h2>Mural de intenções</h2><p class="lead">Deixe pelo que você quer rezar. Quem passar por aqui reza por você, e você pode rezar por alguém também.</p></div><button class="pri" id="abrir">Deixar minha intenção</button></div>
@@ -185,72 +280,13 @@ document.getElementById('passos').innerHTML=[
 ].map((p,i)=>`<div class="card"><div class="num">${i+1}</div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('').replace('grid3','');
 $('#passos').style.gridTemplateColumns='repeat(auto-fit,minmax(min(100%,220px),1fr))';
 
-const OR={
-cruz:['Sinal da Cruz e Creio','Pelo sinal da Santa Cruz, livrai-nos, Deus, Nosso Senhor, dos nossos inimigos. Em nome do Pai, e do Filho, e do Espírito Santo. Amém.<br><br>Creio em Deus Pai todo-poderoso, criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém.'],
-pn:'Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.',
-am:'Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte. Amém.',
-gl:'Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.',
-oj:'Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem.',
-sr:'Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e, depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria.<br><em>Rogai por nós, santa Mãe de Deus. Para que sejamos dignos das promessas de Cristo.</em> Amém.'};
-const MY=[['Gozosos',['a Anunciação do Anjo a Nossa Senhora','a Visitação de Nossa Senhora a Santa Isabel','o Nascimento de Jesus em Belém','a Apresentação do Menino Jesus no Templo','a perda e o encontro do Menino Jesus no Templo']],
-['Dolorosos',['a agonia de Jesus no Horto','a flagelação de Jesus','a coroação de espinhos','Jesus carregando a cruz até o Calvário','a crucifixão e morte de Jesus']],
-['Gloriosos',['a Ressurreição de Jesus','a Ascensão de Jesus ao céu','a vinda do Espírito Santo','a Assunção de Nossa Senhora','a coroação de Nossa Senhora no céu']],
-['Luminosos',['o Batismo de Jesus no rio Jordão','Jesus se revela nas Bodas de Caná','o anúncio do Reino de Deus','a Transfiguração de Jesus','a instituição da Eucaristia']]];
-const DIA=[2,0,1,2,3,1,0];// dom..sáb
-const ord=['1º','2º','3º','4º','5º'];
-let M=DIA[new Date().getDay()],i=0;
-
-// passos: [bead id, título, contagem, texto]
-function steps(){const s=[],m=MY[M][1];
- s.push(['x',OR.cruz[0],'Na cruz',OR.cruz[1]]);
- s.push(['p0','Pai-Nosso','Primeira conta grande',OR.pn]);
- ['pela fé','pela esperança','pela caridade'].forEach((k,j)=>s.push(['a'+j,'Ave-Maria',`${j+1} de 3 · ${k}`,OR.am]));
- for(let d=0;d<5;d++){
-  const big=d==0?'p1':'g'+(d-1);
-  s.push([big,`${ord[d]} mistério`,'Conta grande',`<em>Contemplamos ${m[d]}.</em><br><br>`+(d==0?OR.gl+'<br><br>':'')+OR.pn]);
-  for(let k=0;k<10;k++)s.push([`d${d}_${k}`,'Ave-Maria',`${k+1} de 10 · ${ord[d]} mistério`,OR.am+(k==9?`<br><br>${OR.gl}<br><br>${OR.oj}`:'')]);
- }
- s.push(['md','Salve Rainha','Na medalha, para encerrar',OR.sr]);
- s.push(['x','Obrigado por rezar','Terço completo','Termine com o Sinal da Cruz. <em>Em nome do Pai, e do Filho, e do Espírito Santo. Amém.</em><br><br>Se quiser, deixe sua intenção no mural e reze por alguém também.']);
- return s}
-let S=steps(),pos={};
-
-const fig=$('#fig'),svg=$('#ros');
-function draw(){const W=fig.clientWidth,H=fig.clientHeight;pos={};
- const cx=W/2,rx=Math.min(W*.36,190),ry=Math.max(70,Math.min(rx*.85,(H-24-190)/2)),cy=24+ry+10;
- const seq=[];for(let d=0;d<5;d++){for(let k=0;k<10;k++)seq.push(`d${d}_${k}`);if(d<4)seq.push('g'+d)}
- const a0=106,a1=434;let o='';
- o+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#3c4c6c" stroke-width="1.2"/>`;
- seq.forEach((id,k)=>{const a=(a0+(a1-a0)*k/(seq.length-1))*Math.PI/180;pos[id]=[cx+rx*Math.cos(a),cy+ry*Math.sin(a),id[0]=='g'?9:5.6]});
- const my=cy+ry+6;pos.md=[cx,my,9];
- const sp=Math.max(15,Math.min(26,(H-my-70)/6.5));let y=my+sp*1.3;
- pos.p1=[cx,y,9];y+=sp;for(let j=2;j>=0;j--){pos['a'+j]=[cx,y,5.6];y+=sp*.8}y+=sp*.2;pos.p0=[cx,y,9];y+=sp*1.1;pos.x=[cx,y+8,0];
- o+=`<line x1="${cx}" y1="${my}" x2="${cx}" y2="${y}" stroke="#3c4c6c" stroke-width="1.2"/>`;
- for(const id in pos){if(id=='x'||id=='md')continue;const [x,yy,r]=pos[id];const g=r>7;o+=`<circle class="bead" data-id="${id}" cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${r}" fill="${g?G:'#cfd5e2'}" opacity=".9"/>`}
- o+=`<rect class="bead" data-id="md" x="${cx-10}" y="${my-11}" width="20" height="24" rx="9" fill="#1d2a40" stroke="${G}" stroke-width="3"/>`;
- const [x0,y0]=pos.x;o+=`<g class="bead" data-id="x"><rect x="${x0-14}" y="${y0-14}" width="28" height="44" fill="transparent"/><rect x="${x0-3}" y="${y0-12}" width="6" height="38" rx="2" fill="${C}"/><rect x="${x0-12}" y="${y0-2}" width="24" height="6" rx="2" fill="${C}"/></g>`;
- o+=`<circle id="halo" r="16" fill="none" stroke="${G}" stroke-width="2.5" opacity=".95"/>`;
- svg.innerHTML=o;svg.querySelectorAll('.bead').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.id;const k=S.findIndex((s,n)=>s[0]==id&&(id!='x'||n==0));if(k>=0){i=k;show()}}));
- show()}
-function show(){const s=S[i];
- $('#myst').textContent=`Mistérios ${MY[M][0]}`;$('#sel').value=M;
- $('#st').textContent=s[1];$('#cnt').textContent=s[2];$('#txt').innerHTML=s[3];
- $('#pb').style.width=(100*i/(S.length-1))+'%';
- $('#prev').disabled=i==0;$('#next').textContent=i==S.length-1?'Rezar de novo':'Próxima conta →';
- const p=pos[s[0]],h=$('#halo');if(p&&h){h.setAttribute('cx',p[0]);h.setAttribute('cy',s[0]=='x'?p[1]+8:p[1]);h.setAttribute('r',s[0]=='x'?26:p[2]+7)}
- svg.querySelectorAll('circle.bead').forEach(c=>{const id=c.dataset.id,k=S.findIndex(t=>t[0]==id);c.setAttribute('fill',k>-1&&k<i?(c.getAttribute('r')>7?'#8a6a3a':'#7e8aa3'):(c.getAttribute('r')>7?G:'#cfd5e2'))});
- try{localStorage.setItem('colo-terco',JSON.stringify({M,i,d:new Date().toDateString()}))}catch(e){}}
-try{const v=JSON.parse(localStorage.getItem('colo-terco')||'null');if(v&&v.d==new Date().toDateString()){M=v.M;S=steps();i=Math.min(v.i,S.length-1)}}catch(e){}
-$('#next').onclick=()=>{i=i==S.length-1?0:i+1;show()};
-$('#prev').onclick=()=>{if(i>0){i--;show()}};
-$('#reset').onclick=()=>{i=0;show()};
-$('#sel').onchange=e=>{M=+e.target.value;S=steps();show()};
-addEventListener('keydown',e=>{if(e.target.tagName=='SELECT')return;if(e.key=='ArrowRight'){$('#next').click()}if(e.key=='ArrowLeft'){$('#prev').click()}});
-const ro=new ResizeObserver(draw);ro.observe(fig);
+document.querySelectorAll('.flogo').forEach(e=>e.innerHTML=document.getElementById('logo').innerHTML);
 }
 </script>
+<script src="terco.js"></script>
 <script src="config.js"></script>
 <script async src="https://tally.so/widgets/embed.js"></script>
 <script type="module" src="vivo.js"></script>
+<script type="module" src="caminho.js"></script>
 </body>
 </html>

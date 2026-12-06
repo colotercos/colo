@@ -12,6 +12,68 @@
         ".write": "(!data.exists() && newData.val() == true) || !newData.exists()",
         ".validate": "newData.val() == true"
       }
+    },
+    "g": {
+      ".read": true,
+      "$ano": {
+        ".validate": "$ano.matches(/^20[0-9][0-9]$/)",
+        "t": {
+          ".write": "auth != null && newData.isNumber() && ((!data.exists() && newData.val() == 1) || (data.exists() && newData.val() == data.val() + 1)) && root.child('u/' + auth.uid + '/inicio').exists() && now - root.child('u/' + auth.uid + '/inicio').val() >= 480000"
+        },
+        "d": {
+          ".write": "auth != null && newData.isNumber() && ((!data.exists() && newData.val() == 1) || (data.exists() && newData.val() == data.val() + 1)) && root.child('u/' + auth.uid + '/inicio').exists() && now - root.child('u/' + auth.uid + '/inicio').val() >= 90000"
+        },
+        "$outro": {
+          ".validate": false
+        }
+      }
+    },
+    "u": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid && !newData.exists()",
+        "inicio": {
+          ".write": "auth != null && auth.uid == $uid",
+          ".validate": "newData.val() == now"
+        },
+        "perfil": {
+          ".write": "auth != null && auth.uid == $uid"
+        },
+        "dias": {
+          "$dia": {
+            ".validate": "$dia.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/)",
+            "t": {
+              ".write": "auth != null && auth.uid == $uid && newData.isNumber() && ((!data.exists() && newData.val() == 1) || (data.exists() && newData.val() == data.val() + 1)) && root.child('u/' + $uid + '/inicio').exists() && now - root.child('u/' + $uid + '/inicio').val() >= 480000"
+            },
+            "d": {
+              ".write": "auth != null && auth.uid == $uid && newData.isNumber() && ((!data.exists() && newData.val() == 1) || (data.exists() && newData.val() == data.val() + 1)) && root.child('u/' + $uid + '/inicio').exists() && now - root.child('u/' + $uid + '/inicio').val() >= 90000"
+            },
+            "$outro": {
+              ".validate": false
+            }
+          }
+        },
+        "tot": {
+          "t": {
+            ".write": "auth != null && auth.uid == $uid && newData.isNumber() && ((!data.exists() && newData.val() == 1) || (data.exists() && newData.val() == data.val() + 1)) && root.child('u/' + $uid + '/inicio').exists() && now - root.child('u/' + $uid + '/inicio').val() >= 480000"
+          },
+          "d": {
+            ".write": "auth != null && auth.uid == $uid && newData.isNumber() && ((!data.exists() && newData.val() == 1) || (data.exists() && newData.val() == data.val() + 1)) && root.child('u/' + $uid + '/inicio').exists() && now - root.child('u/' + $uid + '/inicio').val() >= 90000"
+          },
+          "$outro": {
+            ".validate": false
+          }
+        },
+        "m": {
+          "$k": {
+            ".validate": "$k.matches(/^[0-3]$/)",
+            ".write": "auth != null && auth.uid == $uid && newData.isNumber() && ((!data.exists() && newData.val() == 1) || (data.exists() && newData.val() == data.val() + 1)) && root.child('u/' + $uid + '/inicio').exists() && now - root.child('u/' + $uid + '/inicio').val() >= 480000"
+          }
+        },
+        "$outro": {
+          ".validate": false
+        }
+      }
     }
   }
 }

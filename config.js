@@ -11,5 +11,6 @@ window.COLO = {
   },
   // Formulários do Tally
   intencao: "o9yeEb",                      // deixar intenção (o mural)
-  amigo: "https://tally.so/r/kbyedZ"       // inscrição no Amigo de Oração
+  amigo: "https://tally.so/r/kbyedZ",      // inscrição no Amigo de Oração
+  avise: ""                                // "Avise-me quando a loja abrir" (liga quando o Jhonatan aprovar)
 };

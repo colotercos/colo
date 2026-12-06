@@ -165,6 +165,32 @@ section[id]{scroll-margin-top:72px}
 .mais-top h2{margin-bottom:10px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips a{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font:700 14px Nunito,sans-serif;background:var(--card)}
+.ini-hero{background:var(--navy);color:var(--cream);padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.ini-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center}
+.kick{font:700 14px Nunito;color:#e3c48f;letter-spacing:.02em}
+.ini-txt h1{font-size:clamp(38px,5.4vw,62px);color:#fff;margin:10px 0 14px;max-width:12ch}
+.ini-txt p{color:#d8cfbf;font-size:18px;max-width:46ch}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.ctas .pri{background:#f0c674;color:#24324A}
+.selos{list-style:none;padding:0;margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 18px;color:#cfc6b6;font-size:15px}
+.selos li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#B8935A;margin-right:8px;vertical-align:1px}
+.ini-fig svg,.loja-fig svg{display:block;width:100%;height:auto;border-radius:22px}
+.ini-nov{margin:18px auto 0;width:calc(100% - 2*max(5vw,16px));max-width:1180px}
+.kick2{font:700 14px Nunito;color:#8a6a3a}
+.quem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.quem h2,.loja h2,.atalhos+h2{margin-top:4px}
+.quem p{margin-top:10px;max-width:58ch}
+.pilares{display:grid;gap:12px}
+.pil{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pil b{font:600 19px Fraunces,serif}.pil p{margin:4px 0 0;color:var(--soft);font-size:16px}
+.loja{background:color-mix(in srgb,var(--gold) 10%,var(--bg))}
+.loja-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.loja p{margin-top:10px;max-width:56ch}
+.atalhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:14px}
+.atalhos a{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.atalhos a:hover{border-color:var(--gold)}
+.atalhos b{font:600 18px Fraunces,serif}.atalhos span{color:var(--soft);font-size:15px}
+@media(max-width:860px){.ini-grid,.quem,.loja-grid{grid-template-columns:minmax(0,1fr)}.ini-fig{order:-1}.loja-fig{order:2}}
 @media(max-width:860px){.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);border-top:1px solid #33435f;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
 .tabs a{flex-direction:column;gap:2px;font-size:12px;padding:6px 8px;border-radius:12px;min-width:58px}
 .tabs a[aria-current=page]{background:#33456a;color:#fff}
@@ -180,8 +206,48 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 </head>
 <body>
 
-<div class="topbar"><div class="in"><a class="brand" href="#rezar"><svg width="34" height="34" viewBox="0 0 200 200" id="logo"></svg>colo</a><nav class="tabs" aria-label="Seções"><a href="#rezar" data-tab="rezar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.2"/><circle cx="6.5" cy="9" r="1.8"/><circle cx="17.5" cy="9" r="1.8"/><circle cx="7" cy="15" r="1.8"/><circle cx="17" cy="15" r="1.8"/><path d="M12 15v6M9.5 18h5"/></svg><span>Rezar</span></a><a href="#caminho" data-tab="caminho"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-2 4-6 8-8s4-6 8-8"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="4" r="1.6"/></svg><span>Caminho</span></a><a href="#mural" data-tab="mural"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg><span>Mural</span></a><a href="novena.html" data-tab="novena"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2 4.2.4-3.2 2.8 1 4.2L12 12.4 8.2 14.6l1-4.2L6 7.6l4.2-.4z"/><path d="M6 21h12"/></svg><span>Novena</span></a><a href="#mais" data-tab="mais"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg><span>Mais</span></a></nav></div></div>
+<div class="topbar"><div class="in"><a class="brand" href="#inicio"><svg width="34" height="34" viewBox="0 0 200 200" id="logo"></svg>colo</a><nav class="tabs" aria-label="Seções"><a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Início</span></a><a href="#rezar" data-tab="rezar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.2"/><circle cx="6.5" cy="9" r="1.8"/><circle cx="17.5" cy="9" r="1.8"/><circle cx="7" cy="15" r="1.8"/><circle cx="17" cy="15" r="1.8"/><path d="M12 15v6M9.5 18h5"/></svg><span>Rezar</span></a><a href="#caminho" data-tab="caminho"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-2 4-6 8-8s4-6 8-8"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="4" r="1.6"/></svg><span>Caminho</span></a><a href="#mural" data-tab="mural"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg><span>Mural</span></a><a href="#mais" data-tab="mais"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg><span>Mais</span></a></nav></div></div>
 <main>
+<div class="panel-tab" data-p="inicio">
+<section class="ini-hero"><div class="in ini-grid">
+ <div class="ini-txt">
+  <span class="kick">colo · terços de pedras naturais</span>
+  <h1>Um terço para voltar ao colo.</h1>
+  <p>O colo é uma casa de terços de pedras naturais e um lugar para rezar junto. Para o seu dia a dia ou para presentear quem você ama.</p>
+  <div class="ctas"><a class="btn pri" href="#rezar">Rezar o terço agora</a><a class="btn sec2 avise" href="#" hidden>Avise-me quando a loja abrir</a></div>
+  <ul class="selos"><li>Cada pedra é única</li><li>Conserto para sempre</li><li>Oração em comunidade</li></ul>
+ </div>
+ <div class="ini-fig"><svg id="cena-ini" viewBox="0 0 600 460" role="img" aria-label="Ilustração de um terço de pedras naturais sobre linho, com vela, saquinho de veludo e caixinha com lacre dourado"></svg></div>
+</div></section>
+<a class="novbanner ini-nov" href="novena.html" hidden><b>Novena de Natal</b><span class="novtxt">De 16 a 24 de dezembro, em família</span><i>→</i></a>
+<section class="band" id="quem"><div class="in quem">
+ <div><span class="kick2">Quem somos</span><h2>Por que colo?</h2>
+  <p>Colo é o primeiro lugar onde a gente aprende a ser cuidado. O da mãe, o do pai, o da avó. É para onde a gente volta quando o mundo aperta.</p>
+  <p>Queremos que cada terço seja isso: um lugar para voltar. Por isso, além dos terços, cuidamos deste espaço para ninguém rezar sozinho, com o terço guiado, o mural de intenções, o amigo de oração e a novena.</p></div>
+ <div class="pilares">
+  <div class="pil"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><ellipse cx="18" cy="28" rx="12" ry="10" fill="#c9bfae"/><ellipse cx="32" cy="24" rx="10" ry="12" fill="#B8935A"/><ellipse cx="29" cy="19" rx="3" ry="2" fill="#fff" opacity=".5"/></svg><div><b>Pedras naturais</b><p>Cada pedra tem cor e desenho próprios. Nenhum terço é igual ao outro.</p></div></div>
+  <div class="pil"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="#B8935A" stroke-width="3" stroke-dasharray="4 5"/><path d="M17 24l5 5 9-10" fill="none" stroke="#24324A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Conserto para sempre</b><p>Arrebentou ou perdeu uma conta? A gente conserta. A mão de obra é presente nosso.</p></div></div>
+  <div class="pil"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="16" cy="18" r="6" fill="#24324A"/><circle cx="32" cy="18" r="6" fill="#B8935A"/><path d="M6 38c1-8 6-11 10-11s9 3 10 11M22 38c1-8 6-11 10-11s9 3 10 11" fill="none" stroke="#24324A" stroke-width="3" stroke-linecap="round"/></svg><div><b>Ninguém reza sozinho</b><p>Terço guiado, mural de intenções, amigo de oração e novenas, de graça, para todos.</p></div></div>
+ </div>
+</div></section>
+<section class="band loja"><div class="in loja-grid">
+ <div class="loja-fig"><svg id="cena-kit" viewBox="0 0 520 360" role="img" aria-label="Ilustração do que acompanha cada terço: saquinho de veludo, livrinho do terço, cartão com mensagem e lacre dourado"></svg></div>
+ <div><span class="kick2">Em breve</span><h2>Nossa loja está quase pronta</h2>
+  <p>Estamos preparando tudo com calma, terço por terço. Em breve você vai poder escolher o seu aqui, para o dia a dia ou para presentear: batizado, primeira comunhão, crisma, casamento, mães, pais e avós.</p>
+  <ul class="ok"><li>Saquinho de veludo para guardar</li><li>Livrinho do terço para quem está aprendendo</li><li>Cartão com uma mensagem para cada ocasião</li><li>Conserto para sempre</li></ul>
+  <a class="btn pri avise" href="#" hidden style="margin-top:16px">Avise-me quando a loja abrir</a>
+ </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in"><span class="kick2">Enquanto isso</span><h2>Reze com a gente</h2>
+ <div class="atalhos">
+  <a href="#rezar"><b>Terço guiado</b><span>Conta por conta, com as orações e o mistério do dia.</span></a>
+  <a href="#caminho"><b>Meu caminho</b><span>Seus terços, sequências e medalhas.</span></a>
+  <a href="#mural"><b>Mural de intenções</b><span>Deixe a sua e reze pela de alguém.</span></a>
+  <a href="novena.html"><b>Novena de Natal</b><span>Nove noites em família, de 16 a 24 de dezembro.</span></a>
+  <a href="#amigo"><b>Amigo de oração</b><span>Todo mês, alguém reza por você.</span></a>
+ </div>
+</div></section>
+</div>
 <div class="panel-tab" data-p="rezar">
 <header class="band hero" style="padding-bottom:clamp(36px,5vw,64px)"><div class="in">
 
@@ -321,21 +387,64 @@ document.querySelectorAll('.flogo').forEach(e=>e.innerHTML=document.getElementBy
 <script src="terco.js"></script>
 <script>
 {
-const ALIAS={amigo:'mais',historias:'mais',conserto:'mais',whatsapp:'mais',dados:'mais'};
+const ALIAS={amigo:'mais',historias:'mais',conserto:'mais',whatsapp:'mais',dados:'mais',quem:'inicio'};
 const panels=[...document.querySelectorAll('.panel-tab')];
 function rota(){
- const h=(location.hash||'#rezar').slice(1);let t=ALIAS[h]||h;
- if(!panels.some(p=>p.dataset.p==t))t='rezar';
+ const h=(location.hash||'#inicio').slice(1);let t=ALIAS[h]||h;
+ if(!panels.some(p=>p.dataset.p==t))t='inicio';
  panels.forEach(p=>p.classList.toggle('on',p.dataset.p==t));
  document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.tab==t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(ALIAS[h]){const el=document.getElementById(h);if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),30)}else scrollTo(0,0);
- document.title=({rezar:'Colo · Rezar junto',caminho:'Colo · Meu caminho',mural:'Colo · Mural de intenções',mais:'Colo · Mais'})[t];
+ document.title=({inicio:'Colo · Terços de pedras naturais',rezar:'Colo · Rezar junto',caminho:'Colo · Meu caminho',mural:'Colo · Mural de intenções',mais:'Colo · Mais'})[t];
 }
 addEventListener('hashchange',rota);rota();
-const d=new Date();if(d.getMonth()==11&&d.getDate()<=24){const b=document.getElementById('novbanner');b.hidden=false;const n=d.getDate();document.getElementById('novtxt').textContent=n<16?`Começa em ${16-n} ${16-n==1?'dia':'dias'}, no dia 16. Prepare a família.`:`Hoje é a ${n-15}ª noite. Toque para rezar.`}
+const d=new Date();if(d.getMonth()==11&&d.getDate()<=24){const n=d.getDate();document.querySelectorAll('.novbanner').forEach(b=>b.hidden=false);const tx=n<16?`Começa em ${16-n} ${16-n==1?'dia':'dias'}, no dia 16. Prepare a família.`:`Hoje é a ${n-15}ª noite. Toque para rezar.`;document.querySelectorAll('#novtxt,.novtxt').forEach(e=>e.textContent=tx);if(0)document.getElementById('novtxt').textContent=n<16?`Começa em ${16-n} ${16-n==1?'dia':'dias'}, no dia 16. Prepare a família.`:`Hoje é a ${n-15}ª noite. Toque para rezar.`}
 }
 </script>
 <script src="config.js"></script>
+<script>
+{
+const C=window.COLO||{};
+document.querySelectorAll('.avise').forEach(a=>{if(C.avise){a.hidden=false;a.href=C.avise;a.target='_blank';a.rel='noopener'}});
+const NS='http://www.w3.org/2000/svg';
+// cena do início: terço de pedras sobre linho
+{const sv=document.getElementById('cena-ini');let o=`<defs>
+<linearGradient id="lin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3eee4"/><stop offset="1" stop-color="#e4dac8"/></linearGradient>
+<radialGradient id="pd" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fbf7ef"/><stop offset=".55" stop-color="#d9d0c1"/><stop offset="1" stop-color="#9c9384"/></radialGradient>
+<radialGradient id="ou" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#f3dcae"/><stop offset=".5" stop-color="#c49a5c"/><stop offset="1" stop-color="#7c5a2c"/></radialGradient>
+<radialGradient id="ch" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+<linearGradient id="vel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34466b"/><stop offset="1" stop-color="#1c2840"/></linearGradient></defs>
+<rect width="600" height="460" fill="url(#lin)"/>`;
+for(let k=0;k<24;k++)o+=`<path d="M0 ${k*20+6} L600 ${k*20+2}" stroke="#d8ccb6" stroke-width=".7" opacity=".5"/>`;
+o+=`<path d="M40 380 Q200 340 330 400 T600 380" fill="none" stroke="#d2c4aa" stroke-width="2" opacity=".6"/>`;
+// saquinho de veludo
+o+=`<g transform="translate(470 120) rotate(12)"><path d="M-46 -30 Q0 -44 46 -30 L56 70 Q0 92 -56 70 Z" fill="url(#vel)"/><path d="M-44 -22 Q0 -36 44 -22" fill="none" stroke="#B8935A" stroke-width="3"/><path d="M30 -24 q18 18 6 40 M36 -22 q26 8 22 34" fill="none" stroke="#B8935A" stroke-width="2.5" stroke-linecap="round"/></g>`;
+// caixinha com lacre
+o+=`<g transform="translate(470 340) rotate(-8)"><rect x="-62" y="-50" width="124" height="100" rx="8" fill="#24324A"/><rect x="-62" y="-50" width="124" height="16" rx="6" fill="#2e3f60"/><circle r="20" fill="url(#ou)"/><g id="cseal"></g></g>`;
+// vela
+o+=`<g transform="translate(104 116)"><circle cx="0" cy="-48" r="44" fill="url(#ch)"/><rect x="-22" y="-20" width="44" height="80" rx="6" fill="#fbf7ef"/><ellipse cx="0" cy="-20" rx="22" ry="6" fill="#efe7d6"/><path d="M0 -26 v-6" stroke="#4a3a2a" stroke-width="2"/><path d="M0 -58 C8 -46 8 -38 0 -32 C-8 -38 -8 -46 0 -58Z" fill="#f0c674"/></g>`;
+o+=`<path id="fio-ini" d="M300 300 C190 300 150 230 170 170 C190 110 260 90 300 130 C340 90 410 110 430 170 C450 230 410 300 300 300" fill="none" stroke="#9c8a6a" stroke-width="1.3"/><path d="M300 300 C296 330 304 350 298 378" fill="none" stroke="#9c8a6a" stroke-width="1.3"/>`;
+o+=`<g id="contas-ini"></g><g transform="translate(298 400)"><path d="M-5 -26h10v16h16v10h-16v38h-10v-38h-16v-10h16z" fill="url(#ou)"/></g>`;
+sv.innerHTML=o;
+const fio=sv.querySelector('#fio-ini'),L=fio.getTotalLength(),g=sv.querySelector('#contas-ini');let b='';
+const N=59;for(let k=0;k<N;k++){const p=fio.getPointAtLength(L*k/N);const big=k%11==0;const r=big?9:6.4;b+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="url(#${big?'ou':'pd'})"/><ellipse cx="${(p.x-r*.3).toFixed(1)}" cy="${(p.y-r*.35).toFixed(1)}" rx="${(r*.35).toFixed(1)}" ry="${(r*.22).toFixed(1)}" fill="#fff" opacity=".55"/>`}
+[[300,322,9],[300,338,6.4],[300,352,6.4],[299,366,6.4]].forEach(([x,y,r])=>{b+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${r>8?'ou':'pd'})"/>`});
+g.innerHTML=b;
+let c='';for(let i=0;i<13;i++){const a=(40+i*280/12)*Math.PI/180;c+=`<circle cx="${(13*Math.cos(a)).toFixed(1)}" cy="${(13*Math.sin(a)).toFixed(1)}" r="${i==0||i==12?2.2:1.6}" fill="#5a4020"/>`}sv.querySelector('#cseal').innerHTML=c;}
+// o que vai junto
+{const sv=document.getElementById('cena-kit');let o=`<defs><radialGradient id="ou2" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#f3dcae"/><stop offset=".5" stop-color="#c49a5c"/><stop offset="1" stop-color="#7c5a2c"/></radialGradient><linearGradient id="vel2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34466b"/><stop offset="1" stop-color="#1c2840"/></linearGradient></defs>
+<rect width="520" height="360" fill="#24324A"/>`;
+for(let k=0;k<30;k++){const x=(k*137)%520,y=(k*71)%360;o+=`<circle cx="${x}" cy="${y}" r="1" fill="#e8e1d3" opacity=".3"/>`}
+o+=`<g transform="translate(130 190) rotate(-6)"><path d="M-70 -80 Q0 -96 70 -80 L84 90 Q0 118 -84 90 Z" fill="url(#vel2)" stroke="#4a5d84"/><path d="M-66 -70 Q0 -86 66 -70" fill="none" stroke="#B8935A" stroke-width="3"/><path d="M48 -72 q24 24 8 54" fill="none" stroke="#B8935A" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(300 170) rotate(5)"><rect x="-56" y="-78" width="112" height="156" rx="6" fill="#1b2539" stroke="#B8935A" stroke-width="2"/><g id="kitlogo" transform="translate(0 -20)"></g><text x="0" y="34" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="20" fill="#F3EEE4">colo</text><text x="0" y="56" text-anchor="middle" font-family="Nunito,sans-serif" font-size="10" fill="#e3c48f">Livrinho do Terço</text></g>
+<g transform="translate(420 210) rotate(-4)"><rect x="-58" y="-40" width="116" height="80" rx="4" fill="#F3EEE4"/><path d="M-40 -14h80M-40 0h70M-40 14h56" stroke="#c9bba3" stroke-width="3" stroke-linecap="round"/><text x="-40" y="-22" font-family="Fraunces,serif" font-weight="600" font-size="11" fill="#24324A">Com carinho,</text></g>
+<g transform="translate(400 300)"><circle r="26" fill="url(#ou2)"/><circle r="20" fill="none" stroke="#7c5a2c" stroke-width="1.5" opacity=".6"/><g id="kitseal"></g></g>`;
+sv.innerHTML=o;
+const logo=(r,cor,ouro)=>{let c='';for(let i=0;i<13;i++){const a=(40+i*280/12)*Math.PI/180;c+=`<circle cx="${(r*Math.cos(a)).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" r="${(i==0||i==12?r*.13:r*.1).toFixed(1)}" fill="${i==0||i==12?ouro:cor}"/>`}return c};
+sv.querySelector('#kitlogo').innerHTML=logo(26,'#F3EEE4','#B8935A');sv.querySelector('#kitseal').innerHTML=logo(13,'#5a4020','#5a4020');}
+}
+</script>
+
 <script async src="https://tally.so/widgets/embed.js"></script>
 <script type="module" src="vivo.js"></script>
 <script type="module" src="caminho.js"></script>

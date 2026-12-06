@@ -98,8 +98,9 @@ function painelConta() {
   $('#cm-conta').hidden = c !== 'sim' || !nuvem;
   if (user) {
     const google = user.providerData.some(p => p.providerId === 'google.com');
-    $('#cm-google').hidden = google;
-    $('#cm-quem').textContent = google ? `Seu caminho está salvo na conta ${user.displayName || user.email || 'Google'}.` : 'Seu caminho está salvo neste aparelho. Entre com o Google para não perder se trocar de celular e participar das campanhas.';
+    const temGoogle = !!(window.COLO || {}).loginGoogle;
+    $('#cm-google').hidden = google || !temGoogle;
+    $('#cm-quem').textContent = google ? `Seu caminho está salvo na conta ${user.displayName || user.email || 'Google'}.` : temGoogle ? 'Seu caminho está salvo neste aparelho. Entre com o Google para não perder se trocar de celular e participar das campanhas.' : 'Seu caminho está salvo com segurança neste aparelho e no nosso banco, sem nome e sem telefone.';
   }
 }
 async function ligarNuvem() {

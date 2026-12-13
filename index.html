@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#F3EEE4">
+<meta name="theme-color" content="#24324A">
 <title>Colo · Rezar junto</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,14 +53,14 @@ nav a:hover{color:#fff}
 .bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
 .ctr{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 button,.btn{font:700 16px Nunito,sans-serif;border:0;border-radius:999px;padding:12px 20px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-.pri{background:var(--navy);color:#fff}.pri:hover{background:#31436a}
+.pri{background:var(--gold);color:var(--navy)}.pri:hover{background:#C9A36A}
 .sec{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px #c9b896}.sec:hover{background:#ebe1cf}
 button:focus-visible,.btn:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 select{font:600 15px Nunito,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid #c9b896;background:#fff;color:var(--navy);margin-left:auto}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
 .card p{color:var(--soft);font-size:16px}
-.num{font:700 30px Fraunces,serif;color:var(--gold);line-height:1;margin-bottom:10px}
+.num{font:700 30px Fraunces,serif;color:light-dark(var(--navy),var(--gold));line-height:1;margin-bottom:10px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
 .empty{border:1.5px dashed var(--line);border-radius:18px;padding:26px;text-align:center;color:var(--soft)}
 .empty b{display:block;color:var(--ink);font:600 20px Fraunces,serif;margin-bottom:4px}
@@ -72,7 +72,7 @@ ul.ok li:last-child{border-bottom:0}
 .fix{background:var(--navy);color:var(--cream)}
 .fix h2{color:#fff}.fix .lead{color:#cfc6b6}
 .fix .card{background:#2b3a55;border-color:#3b4b69}.fix .card p{color:#d3ccbf}.fix .card h3{color:#fff}
-.price{font:700 22px Fraunces,serif;color:var(--gold);margin-top:8px}
+.price{font:700 22px Fraunces,serif;color:light-dark(var(--navy),var(--gold));margin-top:8px}
 .fine{font-size:14px;color:var(--soft);margin-top:16px}
 .fix .fine{color:#aeb6c6}
 .wa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
@@ -115,7 +115,7 @@ footer a{color:#e3c48f}
 .fbox h3{font:700 34px Fraunces,serif;color:#fff;margin:10px 0 6px}
 .fbox p{color:#d8cfbf;margin-bottom:16px}
 .fbox .flogo{position:static;display:block;width:54px;height:54px;margin:0 auto}
-#festa .pri{background:#f0c674;color:#24324A}
+#festa .pri{background:var(--gold);color:var(--navy)}
 .sec2{background:transparent;color:#F3EEE4;box-shadow:inset 0 0 0 1.5px #6b7a99}
 #dots{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 2px}
 #dots i{width:13px;height:13px;border-radius:50%;background:#e3d8c4;transition:background .3s,box-shadow .3s}
@@ -147,7 +147,7 @@ body.sem-texto .panel .bar{margin-top:18px}
 .lg{width:12px;vertical-align:-1px;margin-left:8px}
 .h1{background:#e9cf95!important}.h2{background:#d4a650!important}.h3{background:#a7772c!important}.hd{background:#c9d3e6!important}
 table.pt{border-collapse:collapse;margin-top:8px;min-width:240px}
-table.pt td{padding:8px 4px;border-bottom:1px solid var(--line)}table.pt td+td{text-align:right;font-weight:700;color:var(--gold)}
+table.pt td{padding:8px 4px;border-bottom:1px solid var(--line)}table.pt td+td{text-align:right;font-weight:700;color:light-dark(var(--navy),var(--gold))}
 ul.med{list-style:none;padding:0;margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
 ul.med li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;opacity:.62}
 ul.med li.ok{opacity:1;border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
@@ -176,7 +176,7 @@ section[id]{scroll-margin-top:72px}
 .ini-txt h1{font-size:clamp(38px,5.4vw,62px);color:#fff;margin:10px 0 14px;max-width:12ch}
 .ini-txt p{color:#d8cfbf;font-size:18px;max-width:46ch}
 .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.ctas .pri{background:#f0c674;color:#24324A}
+.ctas .pri{background:var(--gold);color:var(--navy)}
 .selos{list-style:none;padding:0;margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 18px;color:#cfc6b6;font-size:15px}
 .selos li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#B8935A;margin-right:8px;vertical-align:1px}
 .ini-fig svg,.loja-fig svg{display:block;width:100%;height:auto;border-radius:22px}
@@ -207,9 +207,21 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 @media(max-width:860px){.pray,.two{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.wa{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:560px}}
 @media(max-width:600px){.panel{position:relative}#nav{flex-wrap:nowrap;gap:8px}.fig{min-height:500px}select{margin-left:0;width:100%}#nav button{padding:12px 14px;font-size:15px}#reset{margin-left:0!important}.wa{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#abre{position:fixed;inset:0;z-index:999;background:#24324A;display:grid;place-items:center;transition:opacity .3s}
+#abre.sai{opacity:0;pointer-events:none}
+#abre .in{display:flex;flex-direction:column;align-items:center;gap:14px}
+#abre svg circle{opacity:0;transform-box:fill-box;transform-origin:center;animation:coConta .28s cubic-bezier(.3,1.4,.5,1) forwards}
+#abre b{font:700 34px Fraunces,Georgia,serif;color:#F3EEE4;opacity:0;animation:coNome .4s .85s ease-out forwards}
+@keyframes coConta{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes coNome{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#abre *{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 </head>
 <body>
+<div id="abre" aria-hidden="true"><div class="in"><svg width="120" height="120" viewBox="0 0 200 200"><circle cx="152.1" cy="143.7" r="9" fill="#B8935A" style="animation-delay:0.000s"/><circle cx="130.5" cy="160.8" r="7" fill="#F3EEE4" style="animation-delay:0.055s"/><circle cx="104.0" cy="167.9" r="7" fill="#F3EEE4" style="animation-delay:0.110s"/><circle cx="76.7" cy="163.9" r="7" fill="#F3EEE4" style="animation-delay:0.165s"/><circle cx="53.3" cy="149.5" r="7" fill="#F3EEE4" style="animation-delay:0.220s"/><circle cx="37.6" cy="126.9" r="7" fill="#F3EEE4" style="animation-delay:0.275s"/><circle cx="32.0" cy="100.0" r="7" fill="#F3EEE4" style="animation-delay:0.330s"/><circle cx="37.6" cy="73.1" r="7" fill="#F3EEE4" style="animation-delay:0.385s"/><circle cx="53.3" cy="50.5" r="7" fill="#F3EEE4" style="animation-delay:0.440s"/><circle cx="76.7" cy="36.1" r="7" fill="#F3EEE4" style="animation-delay:0.495s"/><circle cx="104.0" cy="32.1" r="7" fill="#F3EEE4" style="animation-delay:0.550s"/><circle cx="130.5" cy="39.2" r="7" fill="#F3EEE4" style="animation-delay:0.605s"/><circle cx="152.1" cy="56.3" r="9" fill="#B8935A" style="animation-delay:0.660s"/></svg><b>colo</b></div></div>
+<script>{const a=document.getElementById('abre');let h='';const d=new Date().toDateString();try{h=localStorage.getItem('coloAbre');localStorage.setItem('coloAbre',d)}catch(e){}
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(h===d)a.remove();else setTimeout(()=>{a.classList.add('sai');setTimeout(()=>a.remove(),350)},rm?400:1450)}</script>
+
 
 <div class="topbar"><div class="in"><a class="brand" href="#inicio"><svg width="34" height="34" viewBox="0 0 200 200" id="logo"></svg>colo</a><nav class="tabs" aria-label="Seções"><a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Início</span></a><a href="#rezar" data-tab="rezar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.2"/><circle cx="6.5" cy="9" r="1.8"/><circle cx="17.5" cy="9" r="1.8"/><circle cx="7" cy="15" r="1.8"/><circle cx="17" cy="15" r="1.8"/><path d="M12 15v6M9.5 18h5"/></svg><span>Rezar</span></a><a href="#caminho" data-tab="caminho"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-2 4-6 8-8s4-6 8-8"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="4" r="1.6"/></svg><span>Caminho</span></a><a href="#mural" data-tab="mural"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg><span>Mural</span></a><a href="#mais" data-tab="mais"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg><span>Mais</span></a></nav></div></div>
 <main>

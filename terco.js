@@ -118,6 +118,7 @@ function reiniciar(){i=0;comecou=false;inicio=0;S=modo=='terco'?stepsTerco():ste
 // ---------- festa ----------
 function festa(t){
  const box=$('#festa');box.querySelector('h3').textContent=t;box.hidden=false;
+ {let u=0;try{u=+localStorage.getItem('coloAvaliou')||0}catch(e){}const av=$('#festa-av');if(av){av.hidden=Date.now()-u<30*864e5;$('#festa-avb').onclick=e=>{e.preventDefault();try{localStorage.setItem('coloAvaliou',Date.now())}catch(_){}av.hidden=true;const m=t==='Terço rezado'?'terco':'dezena';if(window.Tally&&Tally.openPopup)Tally.openPopup('q5bvxk',{layout:'modal',width:520,autoClose:2500,hiddenFields:{momento:m}});else location.href='https://tally.so/r/q5bvxk?momento='+m}}}
  const cv=box.querySelector('canvas'),W=cv.width=cv.clientWidth*devicePixelRatio,H=cv.height=cv.clientHeight*devicePixelRatio,c=cv.getContext('2d');
  if(reduz)return;
  const P=Array.from({length:90},()=>({x:W/2,y:H*.42,vx:(Math.random()-.5)*9*devicePixelRatio,vy:(-Math.random()*9-2)*devicePixelRatio,r:(Math.random()*3+1.5)*devicePixelRatio,a:1}));

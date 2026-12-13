@@ -19,3 +19,19 @@ html.ux-js .ux-mk.ux-in{clip-path:inset(0 0 0 0);transition:clip-path .6s cubic-
 .ux-blur{animation:uxBlur .28s ease}
 @keyframes uxBlur{0%{filter:blur(5px);opacity:.3;transform:scale(.85)}100%{filter:none;opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.ux-ind{transition:none}.ux-nav>a.ux-on svg,.ux-pulse,.ux-blur,.ux-rp .ux-r{animation:none}html.ux-js .ux-rv,html.ux-js .ux-mk{opacity:1;transform:none;clip-path:none}}
+/* segurar pra atalhos */
+.ux-hold{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.ux-holding{transform:scale(.97);transition:transform .35s ease}
+.ux-sheet{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45);animation:uxFade .2s ease}
+.ux-sheet[hidden]{display:none}
+.ux-sheet .ux-box{width:min(100%,460px);margin:0 10px calc(10px + env(safe-area-inset-bottom,0px));background:var(--ux-sheet-bg,#161F3D);color:var(--ux-sheet-tx,#F4F6FF);border-radius:22px;padding:10px;display:flex;flex-direction:column;gap:6px;animation:uxUp .3s cubic-bezier(.3,1.3,.5,1)}
+.ux-sheet .ux-t{font-weight:800;font-size:14px;opacity:.75;padding:8px 12px 4px}
+.ux-sheet button{font:inherit;font-weight:800;text-align:left;min-height:48px;padding:12px 14px;border-radius:14px;border:0;background:transparent;color:inherit;cursor:pointer}
+.ux-sheet button:hover,.ux-sheet button:focus-visible{background:color-mix(in srgb,var(--ux-imp) 18%,transparent)}
+.ux-sheet button.ux-x{text-align:center;opacity:.7}
+@keyframes uxFade{from{opacity:0}}
+@keyframes uxUp{from{transform:translateY(40px);opacity:0}}
+/* efeito elástico */
+.ux-elas{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.ux-elas.ux-pux{transition:none}
+@media(prefers-reduced-motion:reduce){.ux-sheet,.ux-sheet .ux-box{animation:none}.ux-elas{transition:none}}

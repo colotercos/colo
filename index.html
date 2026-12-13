@@ -22,7 +22,7 @@
    COLOUR navy #24324A ground for the terço band, cream #F3EEE4 page, gold #B8935A accent
    TYPE Fraunces display + Nunito text (the Colo brand)
    LAYOUT laptop: rosary left, prayer card right; phone: rosary, then prayer card, sticky buttons */
-:root{--ux-imp:#B8935A;--ux-ink:#24324A;color-scheme:light dark;--bg:light-dark(#F3EEE4,#151c29);--card:light-dark(#fffdf8,#1e2738);--ink:light-dark(#24324A,#efe9dd);--soft:light-dark(#5d6577,#b3b0a8);--line:light-dark(#e2d6c1,#33405a);--navy:#24324A;--gold:#B8935A;--cream:#F3EEE4}
+:root{--ux-imp:#B8935A;--ux-ink:#24324A;--ux-sheet-bg:#fffdf8;--ux-sheet-tx:#24324A;color-scheme:light dark;--bg:light-dark(#F3EEE4,#151c29);--card:light-dark(#fffdf8,#1e2738);--ink:light-dark(#24324A,#efe9dd);--soft:light-dark(#5d6577,#b3b0a8);--line:light-dark(#e2d6c1,#33405a);--navy:#24324A;--gold:#B8935A;--cream:#F3EEE4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -209,20 +209,22 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @media(max-width:860px){.pray,.two{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.wa{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:560px}}
 @media(max-width:600px){.panel{position:relative}#nav{flex-wrap:nowrap;gap:8px}.fig{min-height:500px}select{margin-left:0;width:100%}#nav button{padding:12px 14px;font-size:15px}#reset{margin-left:0!important}.wa{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#abre{position:fixed;inset:0;z-index:999;background:#24324A;display:grid;place-items:center;transition:opacity .3s}
+#abre{position:fixed;inset:0;z-index:999;background:#24324A;display:grid;place-items:center;overflow:hidden;transition:opacity .25s}
 #abre.sai{opacity:0;pointer-events:none}
-#abre .in{display:flex;flex-direction:column;align-items:center;gap:14px}
-#abre svg circle{opacity:0;transform-box:fill-box;transform-origin:center;animation:coConta .28s cubic-bezier(.3,1.4,.5,1) forwards}
-#abre b{font:700 34px Fraunces,Georgia,serif;color:#F3EEE4;opacity:0;animation:coNome .4s .85s ease-out forwards}
-@keyframes coConta{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
-@keyframes coNome{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#abre .in{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;z-index:2;animation:coPop .4s cubic-bezier(.3,1.5,.5,1) both}
+#abre svg{animation:coGira 1s ease-in-out}
+#abre b{font:700 34px Fraunces,Georgia,serif;color:#F3EEE4;transition:color .2s}
+#abre .fl{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#F3EEE4;transform:scale(0);animation:coFlood .45s .95s cubic-bezier(.7,0,.3,1) forwards;z-index:1}
+@keyframes coPop{from{transform:scale(.6);opacity:0}}
+@keyframes coGira{from{transform:rotate(-120deg)}}
+@keyframes coFlood{to{transform:scale(60)}}
 @media(prefers-reduced-motion:reduce){#abre *{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 </head>
 <body>
-<div id="abre" aria-hidden="true"><div class="in"><svg width="120" height="120" viewBox="0 0 200 200"><circle cx="152.1" cy="143.7" r="9" fill="#B8935A" style="animation-delay:0.000s"/><circle cx="130.5" cy="160.8" r="7" fill="#F3EEE4" style="animation-delay:0.055s"/><circle cx="104.0" cy="167.9" r="7" fill="#F3EEE4" style="animation-delay:0.110s"/><circle cx="76.7" cy="163.9" r="7" fill="#F3EEE4" style="animation-delay:0.165s"/><circle cx="53.3" cy="149.5" r="7" fill="#F3EEE4" style="animation-delay:0.220s"/><circle cx="37.6" cy="126.9" r="7" fill="#F3EEE4" style="animation-delay:0.275s"/><circle cx="32.0" cy="100.0" r="7" fill="#F3EEE4" style="animation-delay:0.330s"/><circle cx="37.6" cy="73.1" r="7" fill="#F3EEE4" style="animation-delay:0.385s"/><circle cx="53.3" cy="50.5" r="7" fill="#F3EEE4" style="animation-delay:0.440s"/><circle cx="76.7" cy="36.1" r="7" fill="#F3EEE4" style="animation-delay:0.495s"/><circle cx="104.0" cy="32.1" r="7" fill="#F3EEE4" style="animation-delay:0.550s"/><circle cx="130.5" cy="39.2" r="7" fill="#F3EEE4" style="animation-delay:0.605s"/><circle cx="152.1" cy="56.3" r="9" fill="#B8935A" style="animation-delay:0.660s"/></svg><b>colo</b></div></div>
+<div id="abre" aria-hidden="true"><div class="in"><svg width="120" height="120" viewBox="0 0 200 200"><circle cx="152.1" cy="143.7" r="9" fill="#B8935A"/><circle cx="130.5" cy="160.8" r="7" fill="#F3EEE4"/><circle cx="104.0" cy="167.9" r="7" fill="#F3EEE4"/><circle cx="76.7" cy="163.9" r="7" fill="#F3EEE4"/><circle cx="53.3" cy="149.5" r="7" fill="#F3EEE4"/><circle cx="37.6" cy="126.9" r="7" fill="#F3EEE4"/><circle cx="32.0" cy="100.0" r="7" fill="#F3EEE4"/><circle cx="37.6" cy="73.1" r="7" fill="#F3EEE4"/><circle cx="53.3" cy="50.5" r="7" fill="#F3EEE4"/><circle cx="76.7" cy="36.1" r="7" fill="#F3EEE4"/><circle cx="104.0" cy="32.1" r="7" fill="#F3EEE4"/><circle cx="130.5" cy="39.2" r="7" fill="#F3EEE4"/><circle cx="152.1" cy="56.3" r="9" fill="#B8935A"/></svg><b>colo</b></div><div class="fl"></div></div>
 <script>{const a=document.getElementById('abre');let h='';const d=new Date().toDateString();try{h=localStorage.getItem('coloAbre');localStorage.setItem('coloAbre',d)}catch(e){}
-const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(h===d)a.remove();else setTimeout(()=>{a.classList.add('sai');setTimeout(()=>a.remove(),350)},rm?400:1450)}</script>
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(h===d)a.remove();else setTimeout(()=>{a.classList.add('sai');setTimeout(()=>a.remove(),350)},rm?400:1300)}</script>
 
 
 <div class="topbar"><div class="in"><a class="brand" href="#inicio"><svg width="34" height="34" viewBox="0 0 200 200" id="logo"></svg>colo</a><nav class="tabs" aria-label="Seções"><a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Início</span></a><a href="#rezar" data-tab="rezar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.2"/><circle cx="6.5" cy="9" r="1.8"/><circle cx="17.5" cy="9" r="1.8"/><circle cx="7" cy="15" r="1.8"/><circle cx="17" cy="15" r="1.8"/><path d="M12 15v6M9.5 18h5"/></svg><span>Rezar</span></a><a href="#caminho" data-tab="caminho"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-2 4-6 8-8s4-6 8-8"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="4" r="1.6"/></svg><span>Caminho</span></a><a href="#mural" data-tab="mural"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg><span>Mural</span></a><a href="#mais" data-tab="mais"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg><span>Mais</span></a></nav></div></div>
@@ -280,7 +282,7 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(h===d)a.remov
   <div class="modos" role="group" aria-label="O que rezar"><button data-modo="terco" aria-pressed="true">Terço</button><button data-modo="dezena" aria-pressed="false">Uma dezena</button></div>
   <svg id="ros" role="img" aria-label="Terço interativo: toque para passar a conta"></svg>
   <span class="hint">Toque no terço para passar a conta</span>
-  <div id="festa" hidden><canvas></canvas><div class="fbox"><svg width="54" height="54" viewBox="0 0 200 200" class="flogo"></svg><h3></h3><p id="festa-msg"></p><div class="ctr" style="justify-content:center"><button id="festa-ok" class="pri">Amém</button><a href="#caminho" class="btn sec2">Ver meu caminho</a></div></div></div>
+  <div id="festa" hidden><canvas></canvas><div class="fbox"><svg width="54" height="54" viewBox="0 0 200 200" class="flogo"></svg><h3></h3><p id="festa-msg"></p><div class="ctr" style="justify-content:center"><button id="festa-ok" class="pri">Amém</button><a href="#caminho" class="btn sec2">Ver meu caminho</a></div><p id="festa-av" hidden style="margin-top:14px;font-size:14px;color:#e8e1d3">Como foi rezar com a gente? <a href="#" id="festa-avb" style="color:#f0c674;font-weight:700">Avaliar em 10 segundos</a></p></div></div>
  </div>
  <div class="panel" aria-live="polite">
   <div class="ctr" style="padding:0;margin-bottom:10px"><span class="myst" id="myst"></span><select id="sel" aria-label="Mistérios"><option value="0">Gozosos</option><option value="1">Dolorosos</option><option value="2">Gloriosos</option><option value="3">Luminosos</option></select></div>
@@ -467,7 +469,13 @@ sv.querySelector('#kitlogo').innerHTML=logo(26,'#F3EEE4','#B8935A');sv.querySele
 <script async src="https://tally.so/widgets/embed.js"></script>
 <script type="module" src="vivo.js"></script>
 <script type="module" src="caminho.js"></script>
-<script>window.UX_CFG={nav:'.tabs',ativo:a=>a.hasAttribute('aria-current'),header:'.topbar',botoes:'button,.btn,.chips a,.atalhos a',confirmar:'.int button,.modos button,#next,#cm-sim',cascata:'.card,.atalhos a,ul.ok li',mascara:'.ini-fig'}</script>
+<script>window.UX_CFG={nav:'.tabs',ativo:a=>a.hasAttribute('aria-current'),header:'.topbar',botoes:'button,.btn,.chips a,.atalhos a',confirmar:'.int button,.modos button,#next,#cm-sim',cascata:'.card,.atalhos a,ul.ok li',mascara:'.ini-fig',
+ semDeslizar:'#fig,input,textarea,select,#festa',elastico:'main',
+ segurar:{sel:'.int',acoes:el=>{const b=el.querySelector('button[data-id]'),it=[];
+  if(b&&!b.disabled)it.push(['🙏 Rezei por você',()=>b.click()]);
+  const ab=document.getElementById('abrir');if(ab)it.push(['✍️ Deixar a minha intenção',()=>ab.click()]);
+  it.push(['📿 Rezar o terço agora',()=>{location.hash='rezar'}]);
+  return{titulo:'Intenção do mural',itens:it}}}}</script>
 <script src="ux.js" defer></script>
 </body>
 </html>

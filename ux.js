@@ -38,4 +38,40 @@
  setTimeout(()=>document.querySelectorAll('.ux-rv,.ux-mk').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('ux-in')}),1600);
  // 6. ícone com desfoque quando troca (play/pausa)
  (C.icones||[]).forEach(sel=>{const el=document.querySelector(sel);if(!el)return;new MutationObserver(()=>{el.classList.remove('ux-blur');void el.offsetWidth;el.classList.add('ux-blur')}).observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['d']})});
+
+ // 7. segurar pra atalhos (menu rápido ao segurar o dedo)
+ const sheet=document.createElement('div');sheet.className='ux-sheet';sheet.hidden=true;sheet.innerHTML='<div class="ux-box" role="menu"></div>';document.body.appendChild(sheet);
+ const fechar=()=>{sheet.hidden=true};sheet.addEventListener('click',e=>{if(e.target===sheet)fechar()});addEventListener('keydown',e=>{if(e.key==='Escape')fechar()});
+ window.UX={menu:(titulo,acoes)=>{const bx=sheet.firstChild;bx.innerHTML='';const t=document.createElement('div');t.className='ux-t';t.textContent=titulo;bx.appendChild(t);
+  acoes.forEach(([rot,fn])=>{const b=document.createElement('button');b.textContent=rot;b.onclick=()=>{fechar();fn()};bx.appendChild(b)});
+  const x=document.createElement('button');x.className='ux-x';x.textContent='Fechar';x.onclick=fechar;bx.appendChild(x);sheet.hidden=false;(bx.querySelector('button')||x).focus()}};
+ if(C.segurar){let tm=null,el0=null,x0=0,y0=0;
+  const marcarHold=()=>document.querySelectorAll(C.segurar.sel).forEach(el=>el.classList.add('ux-hold'));marcarHold();new MutationObserver(marcarHold).observe(document.body,{childList:true,subtree:true});
+  const cancela=()=>{clearTimeout(tm);tm=null;if(el0)el0.classList.remove('ux-holding');el0=null};
+  document.addEventListener('pointerdown',e=>{const el=e.target.closest(C.segurar.sel);if(!el)return;el0=el;x0=e.clientX;y0=e.clientY;el.classList.add('ux-holding');
+   tm=setTimeout(()=>{const a=C.segurar.acoes(el);el.classList.remove('ux-holding');tm=null;if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){};
+    if(a&&a.itens&&a.itens.length){UX.menu(a.titulo,a.itens);el.dataset.uxSegurou=Date.now()}},520)});
+  document.addEventListener('pointermove',e=>{if(tm&&(Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10))cancela()},{passive:true});
+  ['pointerup','pointercancel','scroll'].forEach(t=>document.addEventListener(t,()=>{if(tm)cancela()},{passive:true}));
+  document.addEventListener('click',e=>{const el=e.target.closest(C.segurar.sel);if(el&&el.dataset.uxSegurou&&Date.now()-el.dataset.uxSegurou<800){e.preventDefault();e.stopPropagation()}},true);
+  document.addEventListener('contextmenu',e=>{if(e.target.closest(C.segurar.sel))e.preventDefault()});
+ }
+ // 8. deslizar o dedo para trocar de aba
+ if(nav&&C.deslizar!==false){let sx=0,sy=0,ok=false;
+  document.addEventListener('touchstart',e=>{const t=e.target;ok=!t.closest(C.semDeslizar||'input,textarea,select')&&!sheet.offsetParent&&!t.closest('.ux-sheet');
+   let p=t;while(p&&p!==document.body){if(p.scrollWidth>p.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(p).overflowX)){ok=false;break}p=p.parentElement}
+   sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',e=>{if(!ok)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+   if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8)return;const ls=[...nav.querySelectorAll('a')],i=ls.findIndex(C.ativo);if(i<0)return;
+   const n=ls[i+(dx<0?1:-1)];if(n)n.click()},{passive:true});
+ }
+ // 9. efeito elástico no começo e no fim da página (Android; o iPhone já faz sozinho)
+ const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const mainEl=C.elastico&&document.querySelector(C.elastico);
+ if(mainEl&&!iOS&&!rm){mainEl.classList.add('ux-elas');let y0=0,puxa=0,ativo=false;
+  document.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;const fim=innerHeight+scrollY>=document.documentElement.scrollHeight-2;ativo=(scrollY<=0||fim)&&!e.target.closest('.ux-sheet,input,textarea')},{passive:true});
+  document.addEventListener('touchmove',e=>{if(!ativo)return;const d=e.touches[0].clientY-y0,fim=innerHeight+scrollY>=document.documentElement.scrollHeight-2;
+   if((scrollY<=0&&d>0)||(fim&&d<0)){puxa=Math.sign(d)*Math.min(70,Math.sqrt(Math.abs(d))*5);mainEl.classList.add('ux-pux');mainEl.style.transform=`translateY(${puxa}px)`}},{passive:true});
+  document.addEventListener('touchend',()=>{if(!puxa)return;mainEl.classList.remove('ux-pux');mainEl.style.transform='';puxa=0},{passive:true});
+ }
 })(window.UX_CFG||{});

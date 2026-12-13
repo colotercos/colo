@@ -22,7 +22,7 @@
    COLOUR navy #24324A ground for the terço band, cream #F3EEE4 page, gold #B8935A accent
    TYPE Fraunces display + Nunito text (the Colo brand)
    LAYOUT laptop: rosary left, prayer card right; phone: rosary, then prayer card, sticky buttons */
-:root{--ux-imp:#B8935A;--ux-ink:#24324A;--ux-sheet-bg:#fffdf8;--ux-sheet-tx:#24324A;color-scheme:light dark;--bg:light-dark(#F3EEE4,#151c29);--card:light-dark(#fffdf8,#1e2738);--ink:light-dark(#24324A,#efe9dd);--soft:light-dark(#5d6577,#b3b0a8);--line:light-dark(#e2d6c1,#33405a);--navy:#24324A;--gold:#B8935A;--cream:#F3EEE4}
+:root{--ux-imp:#B8935A;--ux-ink:#24324A;--ux-exp-bg:light-dark(#F3EEE4,#151c29);--ux-exp-tx:light-dark(#24324A,#efe9dd);--ux-sheet-bg:#fffdf8;--ux-sheet-tx:#24324A;color-scheme:light dark;--bg:light-dark(#F3EEE4,#151c29);--card:light-dark(#fffdf8,#1e2738);--ink:light-dark(#24324A,#efe9dd);--soft:light-dark(#5d6577,#b3b0a8);--line:light-dark(#e2d6c1,#33405a);--navy:#24324A;--gold:#B8935A;--cream:#F3EEE4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -219,6 +219,14 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @keyframes coGira{from{transform:rotate(-120deg)}}
 @keyframes coFlood{to{transform:scale(60)}}
 @media(prefers-reduced-motion:reduce){#abre *{animation-duration:.01s!important;animation-delay:0s!important}}
+.xi{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:calc(70px + env(safe-area-inset-top,0px)) max(6vw,20px) calc(40px + env(safe-area-inset-bottom,0px));max-width:680px;margin:0 auto;gap:18px}
+.xi svg{width:48px;height:48px}
+.xi q{font:italic 600 clamp(26px,6vw,38px)/1.2 Fraunces,Georgia,serif;color:var(--ink)}
+.xi .who{color:var(--soft);font-size:17px}
+.xi .n{color:var(--soft);font-size:15px}
+.xi .ctr{display:flex;gap:10px;flex-wrap:wrap}
+.int{cursor:pointer}
+.xi .feito{background:color-mix(in srgb,var(--gold) 25%,transparent);color:light-dark(#6d5226,#e3c48f);box-shadow:none}
 </style>
 </head>
 <body>
@@ -469,6 +477,15 @@ sv.querySelector('#kitlogo').innerHTML=logo(26,'#F3EEE4','#B8935A');sv.querySele
 <script async src="https://tally.so/widgets/embed.js"></script>
 <script type="module" src="vivo.js"></script>
 <script type="module" src="caminho.js"></script>
+<script>{const ml=document.getElementById('mlist');if(ml)ml.addEventListener('click',e=>{if(e.target.closest('button,a'))return;const c=e.target.closest('.int');if(!c||!window.UX||!UX.expandir)return;
+ const b=c.querySelector('button[data-id]');const w=document.createElement('div');w.className='xi';
+ w.innerHTML='<svg viewBox="0 0 200 200">'+document.getElementById('logo').innerHTML.replace(/#F3EEE4/g,'#24324A')+'</svg><q></q><div class="who"></div><div class="n"></div><div class="ctr"></div>';
+ w.querySelector('q').textContent=c.querySelector('q').textContent;w.querySelector('.who').textContent=(c.querySelector('.who')||{}).textContent||'';
+ const m=(b&&b.textContent.match(/·\s*(\d+)/));w.querySelector('.n').textContent=m?(m[1]==='1'?'1 pessoa já rezou por esta intenção':m[1]+' pessoas já rezaram por esta intenção'):'';
+ const ct=w.querySelector('.ctr');const r=document.createElement('button');
+ if(b&&!b.disabled){r.className='pri';r.textContent='🙏 Rezei por você';r.onclick=()=>{b.click();r.className='feito';r.disabled=true;r.textContent='Você rezou'}}else{r.className='feito';r.disabled=true;r.textContent='Você rezou'}
+ const d=document.createElement('button');d.className='sec';d.textContent='Deixar a minha intenção';d.onclick=()=>{ov.fechar();setTimeout(()=>{const ab=document.getElementById('abrir');ab&&ab.click()},460)};
+ ct.append(r,d);const ov=UX.expandir(c,w)})}</script>
 <script>window.UX_CFG={nav:'.tabs',ativo:a=>a.hasAttribute('aria-current'),header:'.topbar',botoes:'button,.btn,.chips a,.atalhos a',confirmar:'.int button,.modos button,#next,#cm-sim',cascata:'.card,.atalhos a,ul.ok li',mascara:'.ini-fig',
  semDeslizar:'#fig,input,textarea,select,#festa',elastico:'main',
  segurar:{sel:'.int',acoes:el=>{const b=el.querySelector('button[data-id]'),it=[];

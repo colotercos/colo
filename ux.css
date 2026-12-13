@@ -35,3 +35,12 @@ html.ux-js .ux-mk.ux-in{clip-path:inset(0 0 0 0);transition:clip-path .6s cubic-
 .ux-elas{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
 .ux-elas.ux-pux{transition:none}
 @media(prefers-reduced-motion:reduce){.ux-sheet,.ux-sheet .ux-box{animation:none}.ux-elas{transition:none}}
+/* expandir o cartão (vira tela cheia) */
+.ux-exp{position:fixed;z-index:990;background:var(--ux-exp-bg,#0B1020);color:var(--ux-exp-tx,#F4F6FF);overflow:hidden;transition:top .42s cubic-bezier(.3,1.05,.4,1),left .42s cubic-bezier(.3,1.05,.4,1),width .42s cubic-bezier(.3,1.05,.4,1),height .42s cubic-bezier(.3,1.05,.4,1),border-radius .42s}
+.ux-exp.ux-cheio{overflow:auto}
+.ux-exp .ux-cont{opacity:0;transition:opacity .25s}
+.ux-exp.ux-cheio .ux-cont{opacity:1;transition-delay:.18s}
+.ux-exp .ux-fecha{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#0008;color:#fff;font-size:22px;cursor:pointer;opacity:0;transition:opacity .2s}
+.ux-exp.ux-cheio .ux-fecha{opacity:1;transition-delay:.25s}
+.ux-abre{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.ux-exp,.ux-exp .ux-cont{transition:none}}

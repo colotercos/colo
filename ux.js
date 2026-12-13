@@ -74,4 +74,18 @@
    if((scrollY<=0&&d>0)||(fim&&d<0)){puxa=Math.sign(d)*Math.min(70,Math.sqrt(Math.abs(d))*5);mainEl.classList.add('ux-pux');mainEl.style.transform=`translateY(${puxa}px)`}},{passive:true});
   document.addEventListener('touchend',()=>{if(!puxa)return;mainEl.classList.remove('ux-pux');mainEl.style.transform='';puxa=0},{passive:true});
  }
+
+ // 10. expandir o cartão: cresce de onde estava até a tela cheia e volta para o mesmo lugar
+ UX.expandir=(origem,conteudo)=>{const r=origem.getBoundingClientRect(),br=getComputedStyle(origem).borderRadius;
+  const ov=document.createElement('div');ov.className='ux-exp';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  const pos=(x)=>{ov.style.top=x.top+'px';ov.style.left=x.left+'px';ov.style.width=x.width+'px';ov.style.height=x.height+'px'};
+  pos(r);ov.style.borderRadius=br;const fx=document.createElement('button');fx.className='ux-fecha';fx.setAttribute('aria-label','Fechar');fx.textContent='×';
+  const ct=document.createElement('div');ct.className='ux-cont';ct.appendChild(conteudo);ov.append(fx,ct);document.body.appendChild(ov);
+  const html=document.documentElement,ov0=html.style.overflow;html.style.overflow='hidden';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{pos({top:0,left:0,width:innerWidth,height:innerHeight});ov.style.borderRadius='0px';ov.classList.add('ux-cheio');fx.focus()}));
+  const fechar=()=>{ov.classList.remove('ux-cheio');ov.scrollTop=0;const r2=origem.isConnected?origem.getBoundingClientRect():r;pos(r2);ov.style.borderRadius=br;html.style.overflow=ov0;
+   setTimeout(()=>ov.remove(),rm?0:440);removeEventListener('keydown',esc);removeEventListener('popstate',volta)};
+  const esc=e=>{if(e.key==='Escape')fechar()};addEventListener('keydown',esc);
+  history.pushState({ux:1},'');const volta=()=>fechar();addEventListener('popstate',volta);
+  fx.onclick=()=>history.back();ov.fechar=()=>history.back();return ov};
 })(window.UX_CFG||{});

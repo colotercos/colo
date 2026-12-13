@@ -1,0 +1,21 @@
+/* Pacote de interações (padrão Landgraf). Cor de impacto em --ux-imp, tinta sobre ela em --ux-ink. */
+.ux-ind{position:absolute;left:0;top:0;border-radius:14px;background:var(--ux-imp);z-index:0;transition:transform .32s cubic-bezier(.3,1.3,.5,1),width .32s cubic-bezier(.3,1.3,.5,1),height .2s;pointer-events:none}
+.ux-nav{position:relative}
+.ux-nav>a{position:relative;z-index:1;background:transparent!important;transition:color .2s}
+.ux-nav>a.ux-on{color:var(--ux-ink)!important}
+.ux-nav>a.ux-on svg{animation:uxIcon .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes uxIcon{0%{transform:scale(.7) translateY(3px)}60%{transform:scale(1.15) translateY(-2px)}100%{transform:none}}
+.ux-hd{transition:transform .25s ease,box-shadow .25s}
+.ux-hd.ux-min{box-shadow:0 8px 24px -16px #000}
+.ux-rp{position:relative;overflow:hidden}
+.ux-rp .ux-r{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:uxRip .5s ease-out forwards;pointer-events:none}
+@keyframes uxRip{to{transform:scale(1);opacity:0}}
+.ux-pulse{animation:uxPulse .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes uxPulse{0%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--ux-imp) 60%,transparent)}40%{transform:scale(1.12)}100%{transform:scale(1);box-shadow:0 0 0 14px transparent}}
+html.ux-js .ux-rv{opacity:0;transform:translateY(16px)}
+html.ux-js .ux-rv.ux-in{opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.3,1)}
+html.ux-js .ux-mk{clip-path:inset(0 0 100% 0)}
+html.ux-js .ux-mk.ux-in{clip-path:inset(0 0 0 0);transition:clip-path .6s cubic-bezier(.2,.8,.2,1)}
+.ux-blur{animation:uxBlur .28s ease}
+@keyframes uxBlur{0%{filter:blur(5px);opacity:.3;transform:scale(.85)}100%{filter:none;opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ux-ind{transition:none}.ux-nav>a.ux-on svg,.ux-pulse,.ux-blur,.ux-rp .ux-r{animation:none}html.ux-js .ux-rv,html.ux-js .ux-mk{opacity:1;transform:none;clip-path:none}}

@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#24324A">
+<link rel="stylesheet" href="ux.css">
 <title>Colo · Rezar junto</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +22,7 @@
    COLOUR navy #24324A ground for the terço band, cream #F3EEE4 page, gold #B8935A accent
    TYPE Fraunces display + Nunito text (the Colo brand)
    LAYOUT laptop: rosary left, prayer card right; phone: rosary, then prayer card, sticky buttons */
-:root{color-scheme:light dark;--bg:light-dark(#F3EEE4,#151c29);--card:light-dark(#fffdf8,#1e2738);--ink:light-dark(#24324A,#efe9dd);--soft:light-dark(#5d6577,#b3b0a8);--line:light-dark(#e2d6c1,#33405a);--navy:#24324A;--gold:#B8935A;--cream:#F3EEE4}
+:root{--ux-imp:#B8935A;--ux-ink:#24324A;color-scheme:light dark;--bg:light-dark(#F3EEE4,#151c29);--card:light-dark(#fffdf8,#1e2738);--ink:light-dark(#24324A,#efe9dd);--soft:light-dark(#5d6577,#b3b0a8);--line:light-dark(#e2d6c1,#33405a);--navy:#24324A;--gold:#B8935A;--cream:#F3EEE4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -156,7 +157,8 @@ ul.med li.ok .md{background:radial-gradient(circle at 35% 30%,#fff6dc,#f0c674 45
 ul.med b{display:block;font-size:15px}ul.med small{color:var(--soft);font-size:13px;line-height:1.35;display:block}
 .topbar{background:var(--navy);color:var(--cream);position:sticky;top:0;z-index:20;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid #33435f}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
-.topbar .in{display:flex;align-items:center;gap:16px;min-height:60px}
+.topbar .in{display:flex;align-items:center;gap:16px;min-height:60px;transition:min-height .25s}
+.topbar.ux-min .in{min-height:48px}.topbar .brand svg{transition:transform .25s}.topbar.ux-min .brand svg{transform:scale(.85)}
 .topbar .brand{display:flex;align-items:center;gap:10px;font:700 24px Fraunces,serif;color:var(--cream);text-decoration:none;margin-right:auto}
 .tabs{display:flex;gap:4px}
 .tabs a{display:flex;align-items:center;gap:7px;color:#b9c1d1;text-decoration:none;font:700 15px Nunito,sans-serif;padding:9px 13px;border-radius:999px}
@@ -196,10 +198,10 @@ section[id]{scroll-margin-top:72px}
 .atalhos a:hover{border-color:var(--gold)}
 .atalhos b{font:600 18px Fraunces,serif}.atalhos span{color:var(--soft);font-size:15px}
 @media(max-width:860px){.ini-grid,.quem,.loja-grid{grid-template-columns:minmax(0,1fr)}.ini-fig{order:-1}.loja-fig{order:2}}
-@media(max-width:860px){.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);border-top:1px solid #33435f;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+@media(max-width:860px){.tabs{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--navy);border:1px solid #33435f;border-radius:22px;justify-content:space-around;padding:6px;box-shadow:0 14px 34px -14px #0008}
 .tabs a{flex-direction:column;gap:2px;font-size:12px;padding:6px 8px;border-radius:12px;min-width:58px}
 .tabs a[aria-current=page]{background:var(--gold);color:var(--navy)}
-body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .topbar .in{min-height:54px}}
 @media(max-width:860px){.cm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cm-grid .seq{grid-column:1/-1}.cm-two{grid-template-columns:minmax(0,1fr)}.fig{min-height:520px}}
 @media(max-width:600px){.hero h1{font-size:30px;margin-top:4px}.hero .sub{display:none}.juntos{font-size:14px;margin-top:8px}.live{margin-top:10px}.novbanner{padding:10px 12px;margin-top:12px}.novbanner b{font-size:16px}.novbanner span{font-size:14px}.pray{margin-top:16px}}
@@ -465,5 +467,7 @@ sv.querySelector('#kitlogo').innerHTML=logo(26,'#F3EEE4','#B8935A');sv.querySele
 <script async src="https://tally.so/widgets/embed.js"></script>
 <script type="module" src="vivo.js"></script>
 <script type="module" src="caminho.js"></script>
+<script>window.UX_CFG={nav:'.tabs',ativo:a=>a.hasAttribute('aria-current'),header:'.topbar',botoes:'button,.btn,.chips a,.atalhos a',confirmar:'.int button,.modos button,#next,#cm-sim',cascata:'.card,.atalhos a,ul.ok li',mascara:'.ini-fig'}</script>
+<script src="ux.js" defer></script>
 </body>
 </html>

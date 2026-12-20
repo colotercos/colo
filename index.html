@@ -387,6 +387,7 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(h===d)a.remov
 <section class="band" id="dados" style="padding-top:0"><div class="in card">
  <h3>Seus dados, com cuidado</h3>
  <p>Intenção de oração diz respeito à sua fé, e a lei trata isso como dado sensível. Por isso a gente só guarda o que você escrever com o seu consentimento, usa só para o mural e o amigo de oração, nunca vende nem empresta, e apaga quando você pedir.</p>
+ <p>Para melhorar o site, medimos a audiência com o PostHog (Estados Unidos) só se você aceitar no aviso de cookies: páginas vistas e cliques, sem gravar a tela, sem ler os textos da página (as intenções nunca são lidas) e sem ler o que você digita. Se recusar, nada é carregado. <a href="#" onclick="revisarCookies();return false">Rever cookies</a>.</p>
 </div></section>
 </div>
 </main>
@@ -494,5 +495,6 @@ sv.querySelector('#kitlogo').innerHTML=logo(26,'#F3EEE4','#B8935A');sv.querySele
   it.push(['📿 Rezar o terço agora',()=>{location.hash='rezar'}]);
   return{titulo:'Intenção do mural',itens:it}}}}</script>
 <script src="ux.js" defer></script>
+<script src="analytics.js" data-marca="colo" data-site="colo" data-cor="#F5A524" data-tinta="#24324A" data-fundo="#F3EEE4" data-texto="#24324A" data-privacidade="#dados" defer></script>
 </body>
 </html>
